@@ -1,6 +1,44 @@
 [
-    {"title":"Teva",
-     "image":"https://raw.githubusercontent.com/AhmetRecaiElcan/ahmetrecaielcan.github.io/refs/heads/main/assets/logos/teva.png",
+    {
+    "title": "Mattel",
+    "image": "https://raw.githubusercontent.com/AhmetRecaiElcan/ahmetrecaielcan.github.io/refs/heads/main/assets/logos/mattel.png",
+    "date": "Ekim 2025 İtibariyle",
+    "products": [
+        "MONSTER HİGH",
+        "UNO",
+        "POPEYE",
+        "FİSHER PRICE",
+        "STREET SHARKS",
+        "BARBİE",
+        "MATCHBOX",
+        "POLLY POCKET",
+        "BATMAN",
+        "ENCHANTİMALS",
+        "PİXAR CARS",
+        "MATTELL CREATIONS",
+        "SLİME",
+        "MEGA CONSTRUX",
+        "EVER AFTER HİGH",
+        "CAPTAİN POWER",
+        "MAGİC 8 BALL",
+        "HOT WHEELS",
+        "TİCKLE ME ELMO",
+        "WWE FİGURES", 
+        "MASTERS OF THE UNİVERSE",
+        "EXTREME DİNOSAURS",
+        "CHERRY MERRY MUFFİN",
+        "BİG JİM",
+        "STARCAM", 
+        "PRİNCESS OF POWER",
+        "COMPUTER WARRİORS",
+        "PİXEL CHİX",
+        "LADY LOCKENLİCHT",
+        "MY-SCENE PUPPEN"
+    ]
+        },
+    {
+    "title":"Teva",
+    "image":"https://raw.githubusercontent.com/AhmetRecaiElcan/ahmetrecaielcan.github.io/refs/heads/main/assets/logos/teva.png",
      "date":"Ekim 2025 İtibariyle",
     "products": [
       "ALLEN & HANBURYS",
@@ -436,7 +474,9 @@
             "Kahve Dünyası",
             "Ülker",
             "TV8", 
-            "ARÇELİK"
+            "ARÇELİK",
+            "A101",
+            "ŞOK"
         ]
     }
 ]
