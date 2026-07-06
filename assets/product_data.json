@@ -1,5 +1,16 @@
 [
     {
+        "title": "Food&Drinks",
+        "image": "https://raw.githubusercontent.com/AhmetRecaiElcan/ahmetrecaielcan.github.io/refs/heads/main/assets/logos/kfc.jpg",
+        "date": "Temmuz 2026 İtibariyle",
+        "products": [
+            "Chicken",
+            "KFC",
+            "KFC",
+            "KFC"
+        ]
+    },
+    {
         "title": "Mattel",
         "image": "https://raw.githubusercontent.com/AhmetRecaiElcan/ahmetrecaielcan.github.io/refs/heads/main/assets/logos/mattel.png",
         "date": "Ekim 2025 İtibariyle",
