@@ -1,13 +1,13 @@
 [
     {
         "title": "Food&Drinks",
-        "image": "https://raw.githubusercontent.com/AhmetRecaiElcan/ahmetrecaielcan.github.io/refs/heads/main/assets/logos/kfc.jpg",
+        "image": "https://raw.githubusercontent.com/AhmetRecaiElcan/ahmetrecaielcan.github.io/2b9378f1b2a1aaecb2dc2671b802d645eb3c5353/assets/logos/food%26drinks.png",
         "date": "Temmuz 2026 İtibariyle",
         "products": [
-            "Chicken",
+            "PİZZA HUT",
             "KFC",
-            "KFC",
-            "KFC"
+            "OANDO",
+            "TRENDYOL GO"
         ]
     },
     {
@@ -135,6 +135,10 @@
         "image": "https://raw.githubusercontent.com/AhmetRecaiElcan/ahmetrecaielcan.github.io/refs/heads/main/assets/logos/technolgia.png",
         "date": "Ekim 2025 İtibariyle",
         "products": [
+            "LG",
+            "BEKO",
+            "OPPO",
+            "Mİ",
             "HP",
             "DELL",
             "SIEMENS",
@@ -462,6 +466,8 @@
         "image": "https://raw.githubusercontent.com/AhmetRecaiElcan/honorable/main/assets/img/sepet-new.png",
         "date": "Ocak 2024 İtibariyle",
         "products": [
+            "HASBRO",
+            "UBER",
             "Starbucks",
             "McDonald's",
             "Burger King",
@@ -481,6 +487,7 @@
         "image": "https://raw.githubusercontent.com/AhmetRecaiElcan/ahmetrecaielcan.github.io/refs/heads/main/assets/logos/yerli_boykot.png",
         "date": "Ocak 2024 İtibariyle",
         "products": [
+            "TRENDYOL",
             "GS Store",
             "Fenerium",
             "Yapı Kredi",
