@@ -2,83 +2,96 @@
 <html lang="tr" data-theme="dark">
 <head>
 	<meta charset="utf-8" />
-	<title>Ahmet Recai Elcan — Portfolyo</title>
+	<title>Ahmet Recai Elcan — Mühendis &amp; Geliştirici</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<meta name="description" content="Ahmet Recai Elcan — Elektrik-Elektronik Mühendisliği öğrencisi, T3 Vakfı eğitmeni & mentoru ve mobil uygulama geliştirici. Portfolyo, projeler ve başarılar." />
+	<meta name="description" content="Ahmet Recai Elcan — Elektrik-Elektronik Mühendisliği öğrencisi, T3 Vakfı eğitmeni &amp; mentoru, TEKNOFEST kaptanı ve mobil uygulama geliştirici." />
 	<meta name="author" content="Ahmet Recai Elcan" />
 	<meta property="og:title" content="Ahmet Recai Elcan — Portfolyo" />
-	<meta property="og:description" content="Mühendislik, mobil uygulama geliştirme ve Teknofest/TÜBİTAK projeleri." />
+	<meta property="og:description" content="Elektrik-Elektronik Mühendisliği, mobil uygulamalar, OpenCV ve TEKNOFEST/TÜBİTAK projeleri." />
+	<meta property="og:image" content="images/gallery/bahtiyar-1.jpg" />
 	<meta property="og:type" content="website" />
 	<link rel="shortcut icon" href="images/favicon.ico" />
-	<link rel="icon" href="images/logo1.png" />
+	<link rel="icon" href="images/recai.jpeg" />
 
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 	<link rel="stylesheet" href="assets/css/portfolio.css" />
 	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
 	<noscript>
-		<style>.reveal { opacity: 1 !important; transform: none !important; }</style>
+		<style>
+			.preloader { display: none !important; }
+			.reveal, .line-reveal > span { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+		</style>
 	</noscript>
 
 	<script>
 		(function () {
 			try {
 				var t = localStorage.getItem('theme');
-				if (!t) {
-					t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
-				}
-				document.documentElement.setAttribute('data-theme', t);
+				document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
 			} catch (e) {}
 		})();
 	</script>
 </head>
 <body>
 
-	<!-- ambient animated background -->
-	<div class="bg-fx" aria-hidden="true">
-		<span class="orb o1"></span>
-		<span class="orb o2"></span>
-		<span class="orb o3"></span>
+	<!-- ===================== Kinetic Preloader ===================== -->
+	<div class="preloader" data-preloader aria-hidden="true">
+		<div class="preloader-inner">
+			<div class="preloader-meta">
+				<span>ARE // PORTFOLIO</span>
+				<span>40.80°N · 29.43°E</span>
+			</div>
+			<div class="preloader-count" data-preloader-count>00</div>
+			<div class="preloader-bar"><span data-preloader-bar></span></div>
+		</div>
 	</div>
 
-	<!-- animated 3D background -->
-	<canvas class="bg-3d" data-bg3d aria-hidden="true"></canvas>
+	<!-- ===================== Custom Magnetic Cursor ===================== -->
+	<div class="cursor-dot" data-cursor-dot aria-hidden="true"></div>
+	<div class="cursor-ring" data-cursor-ring aria-hidden="true"><span data-cursor-label></span></div>
 
-	<!-- scroll progress -->
+	<!-- ===================== Scroll Progress ===================== -->
 	<div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
 
-	<!-- floating music toggle (phonk loop) -->
-	<button class="music-toggle" data-music-toggle type="button" aria-label="Müziği aç/kapat">
-		<span class="music-ripple"></span>
-		<i class="fas fa-music"></i>
-		<span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+	<!-- ===================== Floating Studio Sound Pill ===================== -->
+	<button class="sound-pill" data-music-toggle type="button" aria-label="Müziği aç/kapat" data-cursor="SES">
+		<span class="sound-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+		<span class="sound-txt" data-sound-label data-tr="SES KAPALI" data-en="SOUND OFF">SES KAPALI</span>
 	</button>
 
-	<!-- ===================== Header ===================== -->
+	<!-- ===================== Floating Header ===================== -->
 	<header class="site-header">
 		<div class="wrap nav">
 			<a class="brand" href="#top" aria-label="Ahmet Recai Elcan">
-				<img src="images/logo1.png" alt="Ahmet Recai Elcan" />
-				<span>Ahmet Recai Elcan</span>
+				<img src="images/recai.jpeg" alt="Ahmet Recai Elcan" />
+				<div class="brand-copy">
+					<strong>AHMET RECAİ ELCAN</strong>
+					<span class="mono">EE ENG // DEV</span>
+				</div>
 			</a>
 
 			<nav class="nav-links" id="menu">
 				<a href="#about" data-tr="Hakkımda" data-en="About">Hakkımda</a>
-				<a href="#experience" data-tr="Deneyim" data-en="Experience">Deneyim</a>
 				<a href="#projects" data-tr="Projeler" data-en="Projects">Projeler</a>
+				<a href="#field" data-tr="T3 &amp; Saha" data-en="T3 &amp; Field">T3 &amp; Saha</a>
 				<a href="#awards" data-tr="Başarılar" data-en="Awards">Başarılar</a>
 				<a href="#journey" data-tr="Yolculuk" data-en="Journey">Yolculuk</a>
-				<a href="#education" data-tr="Eğitim" data-en="Education">Eğitim</a>
 				<a href="#contact" data-tr="İletişim" data-en="Contact">İletişim</a>
 			</nav>
 
 			<div class="nav-actions">
-				<button class="icon-btn lang-btn" data-lang-toggle type="button" aria-label="Dil değiştir">EN</button>
-				<button class="icon-btn" data-theme-toggle type="button" aria-label="Theme">
+				<button class="pill-btn lang-btn" data-lang-toggle type="button" aria-label="Dil değiştir">EN</button>
+				<button class="pill-btn icon-only" data-theme-toggle type="button" aria-label="Tema değiştir">
 					<i class="fas fa-sun"></i>
 				</button>
-				<button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-label="Menu" aria-expanded="false">
+				<a class="pill-btn cta-mini" href="assets/Ahmet-Recai-Elcan-CV.pdf" download data-cursor="İNDİR">
+					<i class="fas fa-arrow-down"></i>
+					<span>CV</span>
+				</a>
+				<button class="pill-btn icon-only nav-toggle" data-nav-toggle type="button" aria-label="Menü" aria-expanded="false">
 					<i class="fas fa-bars"></i>
 				</button>
 			</div>
@@ -87,32 +100,55 @@
 
 	<main id="top">
 
-		<!-- ===================== Hero ===================== -->
+		<!-- ===================== HERO (Lusion WebGL × Lando Telemetry) ===================== -->
 		<section class="hero">
-			<div class="wrap">
-				<div class="hero-grid">
-					<div class="hero-copy">
-						<p class="hello" data-tr="Merhaba, ben" data-en="Hi, I'm">Merhaba, ben</p>
-						<h1>Ahmet <span class="grad">Recai Elcan</span></h1>
-						<p class="role" data-tr="Elektrik-Elektronik Mühendisliği Öğrencisi &amp; Mobil Uygulama Geliştirici" data-en="Electrical &amp; Electronics Engineering Student &amp; Mobile App Developer">
-							Elektrik-Elektronik Mühendisliği Öğrencisi &amp; Mobil Uygulama Geliştirici
-						</p>
-						<p class="lead" data-tr="T3 Vakfı eğitmeni ve mentoru. Deneyap Teknoloji Atölyeleri'nde gençlere teknoloji eğitimi veriyor; Flutter ve bilgisayarlı görü (OpenCV) ile mobil uygulamalar ve otonom sistemler geliştiriyorum." data-en="Instructor and mentor at T3 Foundation. I teach technology to young people at Deneyap Technology Workshops, and I build mobile apps and autonomous systems with Flutter and computer vision (OpenCV).">
-							T3 Vakfı eğitmeni ve mentoru. Deneyap Teknoloji Atölyeleri'nde gençlere teknoloji eğitimi veriyor; Flutter ve bilgisayarlı görü (OpenCV) ile mobil uygulamalar ve otonom sistemler geliştiriyorum.
+			<canvas class="hero-webgl" data-hero-webgl aria-hidden="true"></canvas>
+			<div class="hero-grid-bg" aria-hidden="true"></div>
+
+			<div class="wrap hero-wrap">
+				<!-- Telemetry top strip -->
+				<div class="hero-hud mono">
+					<div class="hud-item">
+						<span class="live-dot"></span>
+						<span data-tr="T3 VAKFI · EĞİTMEN &amp; MENTÖR" data-en="T3 FOUNDATION · INSTRUCTOR &amp; MENTOR">T3 VAKFI · EĞİTMEN &amp; MENTÖR</span>
+					</div>
+					<div class="hud-item hud-coords">
+						<span>40.8028° N, 29.4306° E</span>
+						<span class="hud-sep">/</span>
+						<span data-live-clock>--:--:-- TRT</span>
+					</div>
+				</div>
+
+				<!-- Main Hero Stage -->
+				<div class="hero-stage">
+					<div class="hero-left">
+						<div class="hero-kicker mono">
+							<span class="kicker-tag">00</span>
+							<span data-tr="ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ &amp; MOBİL GELİŞTİRME" data-en="ELECTRICAL &amp; ELECTRONICS ENGINEERING &amp; MOBILE DEV">ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ &amp; MOBİL GELİŞTİRME</span>
+						</div>
+
+						<h1 class="hero-title">
+							<span class="line-reveal"><span>AHMET</span></span>
+							<span class="line-reveal"><span class="accent-word">RECAİ</span></span>
+							<span class="line-reveal"><span class="outline-word">ELCAN</span></span>
+						</h1>
+
+						<p class="hero-lead" data-tr="Otonom deniz araçları, bilgisayarlı görü (OpenCV), gömülü sistemler ve üç mağazada yayında olan Flutter uygulamaları geliştiriyor; T3 Vakfı Deneyap Atölyeleri'nde geleceğin mühendislerine rehberlik ediyorum." data-en="I build autonomous surface vehicles, computer vision (OpenCV) and embedded systems, and Flutter apps live across three stores — while instructing and mentoring young engineers at T3 Foundation Deneyap Workshops.">
+							Otonom deniz araçları, bilgisayarlı görü (OpenCV), gömülü sistemler ve üç mağazada yayında olan Flutter uygulamaları geliştiriyor; T3 Vakfı Deneyap Atölyeleri'nde geleceğin mühendislerine rehberlik ediyorum.
 						</p>
 
-						<div class="hero-cta">
-							<a class="btn btn-primary" href="assets/Ahmet-Recai-Elcan-CV.pdf" download>
+						<div class="hero-actions">
+							<a class="btn btn-cobalt magnetic" href="#projects" data-cursor="KEŞFET">
+								<span data-tr="Projeleri İncele" data-en="Explore Work">Projeleri İncele</span>
+								<i class="fas fa-arrow-right"></i>
+							</a>
+							<a class="btn btn-outline magnetic" href="assets/Ahmet-Recai-Elcan-CV.pdf" download data-cursor="PDF">
 								<i class="fas fa-download"></i>
 								<span data-tr="CV İndir" data-en="Download CV">CV İndir</span>
 							</a>
-							<a class="btn btn-ghost" href="#contact">
-								<i class="fas fa-paper-plane"></i>
-								<span data-tr="İletişime Geç" data-en="Get in Touch">İletişime Geç</span>
-							</a>
 						</div>
 
-						<div class="socials">
+						<div class="hero-socials">
 							<a href="https://www.linkedin.com/in/ahmet-recai-elcan-43276922b/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
 							<a href="https://github.com/AhmetRecaiElcan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
 							<a href="https://www.youtube.com/channel/UCz0gkknTR03I14NyfGWC3zA" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
@@ -123,724 +159,680 @@
 						</div>
 					</div>
 
-					<div class="hero-card">
-						<div class="avatar-ring">
-							<img src="images/logo1.png" alt="Ahmet Recai Elcan" />
-						</div>
-						<div class="badge">
-							<i class="fas fa-map-marker-alt"></i>
-							<span data-tr="Kocaeli, Türkiye" data-en="Kocaeli, Türkiye">Kocaeli, Türkiye</span>
+					<div class="hero-right">
+						<div class="portrait-frame">
+							<div class="portrait-tag mono">
+								<span>ID // ARE-26</span>
+								<span>KOCAELİ, TR</span>
+							</div>
+							<div class="portrait-img-wrap">
+								<img src="images/recai.jpeg" alt="Ahmet Recai Elcan" />
+							</div>
+							<div class="portrait-foot">
+								<div class="pf-mini">
+									<img src="images/gallery/bahtiyar-1.jpg" alt="Bahtiyar TEKNOFEST Mavi Vatan" />
+									<div>
+										<strong data-tr="TEKNOFEST Mavi Vatan" data-en="TEKNOFEST Blue Homeland">TEKNOFEST Mavi Vatan</strong>
+										<span class="mono" data-tr="İDA Kaptanı · TR #14" data-en="USV Captain · TR #14">İDA Kaptanı · TR #14</span>
+									</div>
+								</div>
+								<a class="pf-jump" href="#projects" aria-label="Projelere git"><i class="fas fa-arrow-up-right-from-square"></i></a>
+							</div>
 						</div>
 					</div>
 				</div>
 
-				<div class="stats reveal">
-					<div class="stat">
-						<b>5+</b>
-						<span data-tr="Geliştirilen proje" data-en="Projects shipped">Geliştirilen proje</span>
-					</div>
-					<div class="stat">
-						<b>7+</b>
-						<span data-tr="Yarışma ve derece" data-en="Competitions &amp; awards">Yarışma ve derece</span>
-					</div>
-					<div class="stat">
-						<b>3+</b>
-						<span data-tr="Yıl eğitmenlik &amp; mentorluk" data-en="Years teaching &amp; mentoring">Yıl eğitmenlik &amp; mentorluk</span>
-					</div>
+				<!-- Bottom Scroll Prompt -->
+				<div class="hero-bottom mono">
+					<span data-tr="AŞAĞI KAYDIR" data-en="SCROLL TO EXPLORE">AŞAĞI KAYDIR</span>
+					<div class="scroll-line"><i></i></div>
+					<span>01 / 06</span>
 				</div>
 			</div>
 		</section>
 
-		<!-- ===================== Marquee ===================== -->
-		<div class="marquee" aria-hidden="true">
-			<div class="marquee-track">
-				<span>TEKNOFEST</span><i>&#10022;</i><span>TÜBİTAK</span><i>&#10022;</i><span>Deneyap</span><i>&#10022;</i><span>T3 Vakfı</span><i>&#10022;</i><span>Flutter</span><i>&#10022;</i><span>OpenCV</span><i>&#10022;</i><span>Elektrik-Elektronik</span><i>&#10022;</i><span>Girişimcilik</span><i>&#10022;</i><span>MÜSİAD</span><i>&#10022;</i><span>Ecole 42</span><i>&#10022;</i><span>Mavi Vatan</span><i>&#10022;</i>
-				<span>TEKNOFEST</span><i>&#10022;</i><span>TÜBİTAK</span><i>&#10022;</i><span>Deneyap</span><i>&#10022;</i><span>T3 Vakfı</span><i>&#10022;</i><span>Flutter</span><i>&#10022;</i><span>OpenCV</span><i>&#10022;</i><span>Elektrik-Elektronik</span><i>&#10022;</i><span>Girişimcilik</span><i>&#10022;</i><span>MÜSİAD</span><i>&#10022;</i><span>Ecole 42</span><i>&#10022;</i><span>Mavi Vatan</span><i>&#10022;</i>
+		<!-- ===================== Kinetic Marquee ===================== -->
+		<div class="ticker" aria-hidden="true">
+			<div class="ticker-track">
+				<span>TEKNOFEST MAVI VATAN</span><em>✦</em><span class="filled">FLUTTER</span><em>✦</em><span>OPENCV</span><em>✦</em><span class="filled">T3 VAKFI</span><em>✦</em><span>TÜBİTAK</span><em>✦</em><span class="filled">DENEYAP</span><em>✦</em><span>ECOLE 42</span><em>✦</em><span class="filled">GÖMÜLÜ SİSTEMLER</span><em>✦</em>
+				<span>TEKNOFEST MAVI VATAN</span><em>✦</em><span class="filled">FLUTTER</span><em>✦</em><span>OPENCV</span><em>✦</em><span class="filled">T3 VAKFI</span><em>✦</em><span>TÜBİTAK</span><em>✦</em><span class="filled">DENEYAP</span><em>✦</em><span>ECOLE 42</span><em>✦</em><span class="filled">GÖMÜLÜ SİSTEMLER</span><em>✦</em>
 			</div>
 		</div>
 
-		<!-- ===================== About ===================== -->
-		<section id="about">
+		<!-- ===================== ABOUT (High-Contrast Lusion Editorial Band) ===================== -->
+		<section id="about" class="band-contrast">
 			<div class="wrap">
-				<div class="section-head reveal">
-					<span class="eyebrow" data-tr="Hakkımda" data-en="About">Hakkımda</span>
-					<h2 class="title" data-tr="Mühendislik ve üretmeyi birleştiriyorum" data-en="Combining engineering with building things">Mühendislik ve üretmeyi birleştiriyorum</h2>
+				<div class="sec-head reveal">
+					<span class="sec-index mono">01 // <span data-tr="HAKKIMDA" data-en="ABOUT">HAKKIMDA</span></span>
+					<h2 class="display-md" data-tr="Mühendislik disiplinini sahada çalışan ürünlere dönüştürüyorum." data-en="Turning engineering discipline into real-world products on the field.">
+						Mühendislik disiplinini sahada çalışan ürünlere dönüştürüyorum.
+					</h2>
 				</div>
 
-				<div class="about-grid">
-					<div class="about-text reveal" data-reveal="left">
-						<p data-tr="Kocaeli'de yaşayan bir Elektrik-Elektronik Mühendisliği öğrencisiyim. Karamanoğlu Mehmetbey Üniversitesi'nde Elektrik-Elektronik Mühendisliği, Anadolu Üniversitesi'nde Yönetim Bilişim Sistemleri okuyorum ve Ecole 42'nin Piscine programını tamamladım." data-en="I'm an Electrical &amp; Electronics Engineering student based in Kocaeli. I study Electrical &amp; Electronics Engineering at Karamanoğlu Mehmetbey University and Management Information Systems at Anadolu University, and I completed the Ecole 42 Piscine program.">
-							Kocaeli'de yaşayan bir Elektrik-Elektronik Mühendisliği öğrencisiyim. Karamanoğlu Mehmetbey Üniversitesi'nde Elektrik-Elektronik Mühendisliği, Anadolu Üniversitesi'nde Yönetim Bilişim Sistemleri okuyorum ve Ecole 42'nin Piscine programını tamamladım.
+				<div class="about-layout">
+					<div class="about-story reveal">
+						<p class="lead-lg" data-tr="Karamanoğlu Mehmetbey Üniversitesi'nde Elektrik-Elektronik Mühendisliği, Anadolu Üniversitesi'nde Yönetim Bilişim Sistemleri okudum ve Ecole 42'nin yoğun Piscine programını tamamladım." data-en="I study Electrical &amp; Electronics Engineering at Karamanoğlu Mehmetbey University, studied Management Information Systems at Anadolu University, and completed Ecole 42's intensive Piscine program.">
+							Karamanoğlu Mehmetbey Üniversitesi'nde Elektrik-Elektronik Mühendisliği, Anadolu Üniversitesi'nde Yönetim Bilişim Sistemleri okudum ve Ecole 42'nin yoğun Piscine programını tamamladım.
 						</p>
-						<p data-tr="T3 Vakfı'nda eğitmen ve mentor olarak Deneyap Teknoloji Atölyeleri'nde görev alıyor; Teknofest ve TÜBİTAK gibi yarışmalarda takımlarla projeler geliştiriyorum. Mobil uygulama geliştirme, gömülü sistemler ve bilgisayarlı görü alanlarında üretmeyi seviyorum." data-en="At the T3 Foundation I work as an instructor and mentor at Deneyap Technology Workshops, and I develop projects with teams in competitions such as Teknofest and TÜBİTAK. I enjoy building in the fields of mobile development, embedded systems and computer vision.">
-							T3 Vakfı'nda eğitmen ve mentor olarak Deneyap Teknoloji Atölyeleri'nde görev alıyor; Teknofest ve TÜBİTAK gibi yarışmalarda takımlarla projeler geliştiriyorum. Mobil uygulama geliştirme, gömülü sistemler ve bilgisayarlı görü alanlarında üretmeyi seviyorum.
+						<p data-tr="Donanım ile yazılımın kesişiminde üretmeyi seviyorum: bir yandan TEKNOFEST Mavi Vatan'da insansız deniz aracının kaptanlığını ve elektrik-mekanik inşasını üstlenirken, diğer yandan Google Play, App Store ve App Gallery'de yayınlanan mobil uygulamalar geliştiriyorum. T3 Vakfı Deneyap Teknoloji Atölyeleri'nde eğitmen, mentör ve proje danışmanı olarak genç takımları yarışmalara hazırlıyorum." data-en="I thrive at the intersection of hardware and software: captaining and building the electrical &amp; mechanical systems of an unmanned surface vehicle for TEKNOFEST Blue Homeland while shipping Flutter apps across Google Play, App Store and App Gallery. As an instructor, mentor and project advisor at T3 Foundation Deneyap Workshops, I coach young teams for national competitions.">
+							Donanım ile yazılımın kesişiminde üretmeyi seviyorum: bir yandan TEKNOFEST Mavi Vatan'da insansız deniz aracının kaptanlığını ve elektrik-mekanik inşasını üstlenirken, diğer yandan Google Play, App Store ve App Gallery'de yayınlanan mobil uygulamalar geliştiriyorum. T3 Vakfı Deneyap Teknoloji Atölyeleri'nde eğitmen, mentör ve proje danışmanı olarak genç takımları yarışmalara hazırlıyorum.
 						</p>
+
+						<div class="spec-grid">
+							<div class="spec-cell">
+								<span class="mono" data-tr="KONUM" data-en="BASE">KONUM</span>
+								<strong>Kocaeli / Karaman, TR</strong>
+							</div>
+							<div class="spec-cell">
+								<span class="mono" data-tr="ODAK ALANLARI" data-en="FOCUS">ODAK ALANLARI</span>
+								<strong data-tr="Flutter · OpenCV · Gömülü Sistemler" data-en="Flutter · OpenCV · Embedded Systems">Flutter · OpenCV · Gömülü Sistemler</strong>
+							</div>
+							<div class="spec-cell">
+								<span class="mono" data-tr="TOPLULUK" data-en="COMMUNITY">TOPLULUK</span>
+								<strong data-tr="T3 Vakfı · Deneyap Atölyeleri" data-en="T3 Foundation · Deneyap Workshops">T3 Vakfı · Deneyap Atölyeleri</strong>
+							</div>
+							<div class="spec-cell">
+								<span class="mono" data-tr="İLETİŞİM" data-en="DIRECT">İLETİŞİM</span>
+								<strong><a href="mailto:ahmetrecaiellcan@gmail.com">ahmetrecaiellcan@gmail.com</a></strong>
+							</div>
+						</div>
 					</div>
 
-					<div class="info-list reveal" data-reveal="right">
-						<div class="info-item">
-							<i class="fas fa-map-marker-alt"></i>
-							<div>
-								<div class="k" data-tr="Konum" data-en="Location">Konum</div>
-								<div class="v">Kocaeli, Türkiye</div>
-							</div>
+					<div class="about-metrics reveal">
+						<div class="metric-card">
+							<span class="mono">01</span>
+							<b data-count="6">6</b>
+							<p data-tr="Uçtan uca geliştirilen proje" data-en="End-to-end projects built">Uçtan uca geliştirilen proje</p>
 						</div>
-						<div class="info-item">
-							<i class="fas fa-envelope"></i>
-							<div>
-								<div class="k" data-tr="E-posta" data-en="Email">E-posta</div>
-								<div class="v"><a href="mailto:ahmetrecaiellcan@gmail.com">ahmetrecaiellcan@gmail.com</a></div>
-							</div>
+						<div class="metric-card">
+							<span class="mono">02</span>
+							<b data-count="7" data-suffix="+">7+</b>
+							<p data-tr="Ulusal yarışma &amp; derece" data-en="National competitions &amp; awards">Ulusal yarışma &amp; derece</p>
 						</div>
-						<div class="info-item">
-							<i class="fas fa-graduation-cap"></i>
-							<div>
-								<div class="k" data-tr="Odak" data-en="Focus">Odak</div>
-								<div class="v" data-tr="Mobil uygulama · Gömülü sistemler" data-en="Mobile apps · Embedded systems">Mobil uygulama · Gömülü sistemler</div>
-							</div>
+						<div class="metric-card">
+							<span class="mono">03</span>
+							<b data-count="3" data-suffix="+">3+</b>
+							<p data-tr="Yıl T3 Vakfı eğitmenlik &amp; mentorluk" data-en="Years instructing &amp; mentoring at T3">Yıl T3 Vakfı eğitmenlik &amp; mentorluk</p>
 						</div>
-						<div class="info-item">
-							<i class="fas fa-globe"></i>
-							<div>
-								<div class="k" data-tr="Web" data-en="Website">Web</div>
-								<div class="v"><a href="https://ahmetrecaielcan.github.io" target="_blank" rel="noopener">ahmetrecaielcan.github.io</a></div>
-							</div>
+						<div class="metric-card accent-card">
+							<span class="mono">04</span>
+							<b data-count="3">3</b>
+							<p data-tr="Uygulama mağazasında yayında" data-en="Mobile app stores live">Uygulama mağazasında yayında</p>
 						</div>
 					</div>
 				</div>
 			</div>
 		</section>
 
-		<!-- ===================== Experience ===================== -->
-		<section id="experience">
+		<!-- ===================== PROJECTS (Editorial Showcase + Interactive Gallery Modal) ===================== -->
+		<section id="projects" class="sec-projects">
 			<div class="wrap">
-				<div class="section-head reveal">
-					<span class="eyebrow" data-tr="Deneyim" data-en="Experience">Deneyim</span>
-					<h2 class="title" data-tr="Eğitim verdiğim ve gönüllü olduğum yerler" data-en="Where I teach and volunteer">Eğitim verdiğim ve gönüllü olduğum yerler</h2>
-					<p data-tr="T3 Vakfı bünyesinde eğitmenlik, mentorluk ve saha gönüllülüğü." data-en="Instructing, mentoring and field volunteering within the T3 Foundation.">T3 Vakfı bünyesinde eğitmenlik, mentorluk ve saha gönüllülüğü.</p>
+				<div class="sec-head-row reveal">
+					<div>
+						<span class="sec-index mono">02 // <span data-tr="SEÇİLİ PROJELER" data-en="SELECTED WORK">SEÇİLİ PROJELER</span></span>
+						<h2 class="display-lg" data-tr="Sahada &amp; Mağazada." data-en="On Track &amp; Shipped.">Sahada &amp; Mağazada.</h2>
+					</div>
+					<p class="sec-sub" data-tr="Herhangi bir projeye tıklayarak tüm fotoğraf galerisini, teknik detayları ve bağlantıları açabilirsin." data-en="Click any project to inspect its full photo gallery, engineering story and live links.">
+						Herhangi bir projeye tıklayarak tüm fotoğraf galerisini, teknik detayları ve bağlantıları açabilirsin.
+					</p>
 				</div>
 
-				<div class="timeline reveal">
-					<div class="tl-item">
-						<div class="tl-top">
-							<span class="tl-role" data-tr="Eğitmen" data-en="Instructor">Eğitmen</span>
-							<span class="tl-date" data-tr="Ekim 2026 – Devam ediyor" data-en="Oct 2026 – Present">Ekim 2026 – Devam ediyor</span>
-						</div>
-						<div class="tl-org">T3 Vakfı</div>
-					</div>
+				<div class="projects-grid">
 
-					<div class="tl-item">
-						<div class="tl-top">
-							<span class="tl-role" data-tr="Proje Danışmanı" data-en="Project Advisor">Proje Danışmanı</span>
-							<span class="tl-date" data-tr="Mayıs 2026 – Devam ediyor" data-en="May 2026 – Present">Mayıs 2026 – Devam ediyor</span>
+					<!-- 01 BAHTIYAR (Featured Full-Width Hero Card) -->
+					<article class="work-card work-featured reveal" data-project="bahtiyar" data-cursor="İNCELE" tabindex="0">
+						<div class="work-media">
+							<img src="images/gallery/bahtiyar-1.jpg" alt="Bahtiyar İnsansız Deniz Aracı - TCG Anadolu önünde" loading="lazy" />
+							<div class="work-media-overlay"></div>
+							<div class="work-top-badges">
+								<span class="work-num mono">01 / 2025</span>
+								<span class="work-photos-pill mono"><i class="fas fa-images"></i> 5 <span data-tr="FOTO" data-en="PHOTOS">FOTO</span></span>
+							</div>
+							<div class="work-logo-badge">
+								<img src="images/projects/bahtiyar.jpg" alt="Bahtiyar logosu" />
+							</div>
 						</div>
-						<div class="tl-org" data-tr="T3 Vakfı · Karaman Gençlik Merkezi Deneyap Teknoloji Atölyeleri" data-en="T3 Foundation · Karaman Youth Center Deneyap Technology Workshops">T3 Vakfı · Karaman Gençlik Merkezi Deneyap Teknoloji Atölyeleri</div>
-					</div>
+						<div class="work-body">
+							<div class="work-award mono">
+								<i class="fas fa-trophy"></i>
+								<span data-tr="TEKNOFEST 2025 MAVİ VATAN · TÜRKİYE 14.'SÜ" data-en="TEKNOFEST 2025 BLUE HOMELAND · 14TH IN TURKEY">TEKNOFEST 2025 MAVİ VATAN · TÜRKİYE 14.'SÜ</span>
+							</div>
+							<h3>Bahtiyar</h3>
+							<p data-tr="Kapsül Bahtiyar insansız deniz aracının takım kaptanlığını üstlenerek mekanik gövde, elektrik-elektronik güç dağıtımı ve OpenCV görüntü işleme entegrasyonunda aktif rol aldım." data-en="Team captain of the Kapsül Bahtiyar unmanned surface vehicle, leading mechanical hull assembly, electrical power distribution and OpenCV computer vision integration.">
+								Kapsül Bahtiyar insansız deniz aracının takım kaptanlığını üstlenerek mekanik gövde, elektrik-elektronik güç dağıtımı ve OpenCV görüntü işleme entegrasyonunda aktif rol aldım.
+							</p>
+							<div class="work-tags">
+								<span>OpenCV</span>
+								<span data-tr="İnsansız Deniz Aracı" data-en="Unmanned Surface Vehicle">İnsansız Deniz Aracı</span>
+								<span data-tr="Gömülü Sistemler" data-en="Embedded Systems">Gömülü Sistemler</span>
+								<span data-tr="Takım Kaptanı" data-en="Team Captain">Takım Kaptanı</span>
+							</div>
+							<div class="work-foot">
+								<span class="work-cta mono"><span data-tr="GALERİYİ AÇ" data-en="OPEN GALLERY">GALERİYİ AÇ</span> <i class="fas fa-arrow-right"></i></span>
+								<div class="work-quick-links">
+									<a href="https://lnkd.in/p/d5PGdm43" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Bahtiyar LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+								</div>
+							</div>
+						</div>
+					</article>
 
-					<div class="tl-item">
-						<div class="tl-top">
-							<span class="tl-role" data-tr="Sen Geleceksin Programı" data-en="Sen Geleceksin Program">Sen Geleceksin Programı</span>
-							<span class="tl-date" data-tr="Ocak 2026 – Ekim 2026" data-en="Jan 2026 – Oct 2026">Ocak 2026 – Ekim 2026</span>
+					<!-- 02 ZEROVER -->
+					<article class="work-card reveal" data-project="zerover" data-cursor="İNCELE" tabindex="0">
+						<div class="work-media">
+							<img src="images/gallery/zerover-1.jpg" alt="Zerover TEKNOFEST T3 Girişim Merkezi" loading="lazy" />
+							<div class="work-media-overlay"></div>
+							<div class="work-top-badges">
+								<span class="work-num mono">02 / 2024</span>
+								<span class="work-photos-pill mono"><i class="fas fa-images"></i> 3 <span data-tr="FOTO" data-en="PHOTOS">FOTO</span></span>
+							</div>
+							<div class="work-logo-badge logo-wide">
+								<img src="images/projects/zerover.jpg" alt="Zerover logosu" />
+							</div>
 						</div>
-						<div class="tl-org" data-tr="T3 Vakfı · Karaman Gençlik Merkezi Deneyap Teknoloji Atölyeleri" data-en="T3 Foundation · Karaman Youth Center Deneyap Technology Workshops">T3 Vakfı · Karaman Gençlik Merkezi Deneyap Teknoloji Atölyeleri</div>
-					</div>
+						<div class="work-body">
+							<div class="work-award mono">
+								<i class="fas fa-rocket"></i>
+								<span data-tr="ANTALYA TEKNOFEST · TÜRKİYE FİNALİSTİ" data-en="ANTALYA TEKNOFEST · TURKEY FINALIST">ANTALYA TEKNOFEST · TÜRKİYE FİNALİSTİ</span>
+							</div>
+							<h3>Zerover</h3>
+							<p data-tr="Satın alınan ürünlerin karbon ayak izini hesaplayıp sürdürülebilir alternatifler sunan mobil uygulama. Akdeniz TEKNOFEST Fikir Maratonu'nda Türkiye finaline kaldı." data-en="Mobile app calculating the carbon footprint of purchased products with eco-friendly insights. Turkey Finalist at Antalya Akdeniz TEKNOFEST Idea Marathon.">
+								Satın alınan ürünlerin karbon ayak izini hesaplayıp sürdürülebilir alternatifler sunan mobil uygulama. Akdeniz TEKNOFEST Fikir Maratonu'nda Türkiye finaline kaldı.
+							</p>
+							<div class="work-tags">
+								<span>Flutter</span>
+								<span data-tr="Sürdürülebilirlik" data-en="Sustainability">Sürdürülebilirlik</span>
+								<span data-tr="Girişimcilik" data-en="Entrepreneurship">Girişimcilik</span>
+							</div>
+							<div class="work-foot">
+								<span class="work-cta mono"><span data-tr="GALERİYİ AÇ" data-en="OPEN GALLERY">GALERİYİ AÇ</span> <i class="fas fa-arrow-right"></i></span>
+								<div class="work-quick-links">
+									<a href="https://lnkd.in/p/dVMBn4a8" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Zerover LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+								</div>
+							</div>
+						</div>
+					</article>
 
-					<div class="tl-item">
-						<div class="tl-top">
-							<span class="tl-role" data-tr="Mentör" data-en="Mentor">Mentör</span>
-							<span class="tl-date" data-tr="Aralık 2024 – Haziran 2025" data-en="Dec 2024 – Jun 2025">Aralık 2024 – Haziran 2025</span>
+					<!-- 03 PATILY -->
+					<article class="work-card reveal" data-project="patily" data-cursor="İNCELE" tabindex="0">
+						<div class="work-media">
+							<img src="images/gallery/patily-1.jpg" alt="Patily sahne sunumu" loading="lazy" />
+							<div class="work-media-overlay"></div>
+							<div class="work-top-badges">
+								<span class="work-num mono">03 / 2024</span>
+								<span class="work-photos-pill mono"><i class="fas fa-images"></i> 4 <span data-tr="FOTO" data-en="PHOTOS">FOTO</span></span>
+							</div>
+							<div class="work-logo-badge logo-contain">
+								<img src="images/projects/patily.webp" alt="Patily logosu" />
+							</div>
 						</div>
-						<div class="tl-org" data-tr="T3 Vakfı · Karaman Gençlik Merkezi Deneyap Teknoloji Atölyeleri" data-en="T3 Foundation · Karaman Youth Center Deneyap Technology Workshops">T3 Vakfı · Karaman Gençlik Merkezi Deneyap Teknoloji Atölyeleri</div>
-					</div>
+						<div class="work-body">
+							<div class="work-award mono">
+								<i class="fas fa-medal"></i>
+								<span data-tr="TÜBİTAK 2242 · TÜRKİYE FİNALİSTİ" data-en="TÜBİTAK 2242 · TURKEY FINALIST">TÜBİTAK 2242 · TÜRKİYE FİNALİSTİ</span>
+							</div>
+							<h3>Patily</h3>
+							<p data-tr="Hayvan severler ile evcil hayvan sahiplerini buluşturan sahiplendirme ve takip platformu. TÜBİTAK 2242 Türkiye finalisti ve MÜSİAD YBA sahne projesi." data-en="Pet adoption and tracking digital platform connecting pet lovers and owners. TÜBİTAK 2242 Turkey Finalist and MÜSİAD YBA showcase project.">
+								Hayvan severler ile evcil hayvan sahiplerini buluşturan sahiplendirme ve takip platformu. TÜBİTAK 2242 Türkiye finalisti ve MÜSİAD YBA sahne projesi.
+							</p>
+							<div class="work-tags">
+								<span>Flutter</span>
+								<span>TÜBİTAK 2242</span>
+								<span>MÜSİAD YBA</span>
+							</div>
+							<div class="work-foot">
+								<span class="work-cta mono"><span data-tr="GALERİYİ AÇ" data-en="OPEN GALLERY">GALERİYİ AÇ</span> <i class="fas fa-arrow-right"></i></span>
+								<div class="work-quick-links">
+									<a href="https://www.instagram.com/p/C1VEKVfMYU2/?utm_source=ig_web_copy_link" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Patily Instagram"><i class="fab fa-instagram"></i></a>
+								</div>
+							</div>
+						</div>
+					</article>
 
-					<div class="tl-item">
-						<div class="tl-top">
-							<span class="tl-role" data-tr="Eğitmen &amp; Mentör" data-en="Instructor &amp; Mentor">Eğitmen &amp; Mentör</span>
-							<span class="tl-date" data-tr="Ocak 2023 – Aralık 2024" data-en="Jan 2023 – Dec 2024">Ocak 2023 – Aralık 2024</span>
+					<!-- 04 ÜRÜN LİSTESİ (BOYKOT) -->
+					<article class="work-card reveal" data-project="boykot" data-cursor="İNCELE" tabindex="0">
+						<div class="work-media work-media-mockup">
+							<img src="images/gallery/boykot-1.webp" alt="Ürün Listesi Boykot mobil uygulama arayüzü" loading="lazy" />
+							<div class="work-media-overlay"></div>
+							<div class="work-top-badges">
+								<span class="work-num mono">04 / 2023</span>
+								<span class="work-photos-pill mono"><i class="fas fa-images"></i> 3 <span data-tr="FOTO" data-en="PHOTOS">FOTO</span></span>
+							</div>
+							<div class="work-logo-badge">
+								<img src="images/projects/boykot.webp" alt="Ürün Listesi Boykot logosu" />
+							</div>
 						</div>
-						<div class="tl-org" data-tr="T3 Vakfı · Karaman Gençlik Merkezi Deneyap Teknoloji Atölyeleri" data-en="T3 Foundation · Karaman Youth Center Deneyap Technology Workshops">T3 Vakfı · Karaman Gençlik Merkezi Deneyap Teknoloji Atölyeleri</div>
-					</div>
+						<div class="work-body">
+							<div class="work-award mono">
+								<i class="fas fa-circle-check"></i>
+								<span data-tr="3 MAĞAZADA YAYINDA · AI FOTOĞRAF TANIMA" data-en="LIVE ON 3 STORES · AI PHOTO RECOGNITION">3 MAĞAZADA YAYINDA · AI FOTOĞRAF TANIMA</span>
+							</div>
+							<h3 data-tr="Ürün Listesi (Boykot Et)" data-en="Product List (Boycott App)">Ürün Listesi (Boykot Et)</h3>
+							<p data-tr="Karaman Gençlik Merkezi talebiyle geliştirilen, akıllı fotoğraf tanıma ve kanıtlı marka sorgulama sunan mobil uygulama. Google Play, App Store ve App Gallery'de yayında." data-en="Built for Karaman Youth Center with AI photo brand recognition and verified brand lookups. Live on Google Play, App Store and Huawei AppGallery.">
+								Karaman Gençlik Merkezi talebiyle geliştirilen, akıllı fotoğraf tanıma ve kanıtlı marka sorgulama sunan mobil uygulama. Google Play, App Store ve App Gallery'de yayında.
+							</p>
+							<div class="work-tags">
+								<span>Flutter</span>
+								<span>Google Play</span>
+								<span>App Store</span>
+								<span>AppGallery</span>
+							</div>
+							<div class="work-foot">
+								<span class="work-cta mono"><span data-tr="GALERİYİ AÇ" data-en="OPEN GALLERY">GALERİYİ AÇ</span> <i class="fas fa-arrow-right"></i></span>
+								<div class="work-quick-links">
+									<a href="https://play.google.com/store/apps/details?id=com.honorable.boykot_et" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Google Play"><i class="fab fa-google-play"></i></a>
+									<a href="https://apps.apple.com/us/app/boycott-app/id6807365965" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="App Store"><i class="fab fa-apple"></i></a>
+									<a href="https://www.youtube.com/watch?v=lXRraOk5Ohc" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+								</div>
+							</div>
+						</div>
+					</article>
 
-					<div class="tl-item">
-						<div class="tl-top">
-							<span class="tl-role" data-tr="Jüri Üyesi" data-en="Jury Member">Jüri Üyesi</span>
-							<span class="tl-date" data-tr="Eylül 2026" data-en="Sep 2026">Eylül 2026</span>
+					<!-- 05 KİTAP TAKASLA -->
+					<article class="work-card reveal" data-project="kitap" data-cursor="İNCELE" tabindex="0">
+						<div class="work-media">
+							<img src="images/gallery/kitap-1.jpg" alt="Kitap Takasla TÜBİTAK 2204-A ödül töreni" loading="lazy" />
+							<div class="work-media-overlay"></div>
+							<div class="work-top-badges">
+								<span class="work-num mono">05 / 2022</span>
+								<span class="work-photos-pill mono"><i class="fas fa-images"></i> 3 <span data-tr="FOTO" data-en="PHOTOS">FOTO</span></span>
+							</div>
+							<div class="work-logo-badge">
+								<img src="images/projects/kitap-takasla.jpg" alt="Kitap Takasla logosu" />
+							</div>
 						</div>
-						<div class="tl-org" data-tr="Kocaeli Deneyap Teknoloji Atölyeleri Uygulama Seçme Sınavı" data-en="Kocaeli Deneyap Technology Workshops Practical Selection Exam">Kocaeli Deneyap Teknoloji Atölyeleri Uygulama Seçme Sınavı</div>
-					</div>
+						<div class="work-body">
+							<div class="work-award mono">
+								<i class="fas fa-medal"></i>
+								<span data-tr="TÜBİTAK 2204-A · MARMARA BÖLGE 2.'Sİ" data-en="TÜBİTAK 2204-A · MARMARA REGION 2ND">TÜBİTAK 2204-A · MARMARA BÖLGE 2.'Sİ</span>
+							</div>
+							<h3>Kitap Takasla</h3>
+							<p data-tr="Öğrenciler arasında okuma kültürünü ve kitap paylaşımını kolaylaştıran mobil uygulama. 53. TÜBİTAK Lise Öğrencileri Araştırma Projeleri'nde Marmara Bölge İkincisi." data-en="Book-sharing mobile app promoting reading culture among students. Awarded 2nd place in the Marmara Region at the 53rd TÜBİTAK 2204-A High School Research Competition.">
+								Öğrenciler arasında okuma kültürünü ve kitap paylaşımını kolaylaştıran mobil uygulama. 53. TÜBİTAK Lise Öğrencileri Araştırma Projeleri'nde Marmara Bölge İkincisi.
+							</p>
+							<div class="work-tags">
+								<span data-tr="Mobil Uygulama" data-en="Mobile App">Mobil Uygulama</span>
+								<span>TÜBİTAK 2204-A</span>
+							</div>
+							<div class="work-foot">
+								<span class="work-cta mono"><span data-tr="GALERİYİ AÇ" data-en="OPEN GALLERY">GALERİYİ AÇ</span> <i class="fas fa-arrow-right"></i></span>
+								<div class="work-quick-links">
+									<a href="https://www.instagram.com/ahmetr_r/p/Cdls3dvMBMa/" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Kitap Takasla Instagram"><i class="fab fa-instagram"></i></a>
+								</div>
+							</div>
+						</div>
+					</article>
 
-					<div class="tl-item">
-						<div class="tl-top">
-							<span class="tl-role" data-tr="Saha Görevlisi (Gönüllü)" data-en="Field Staff (Volunteer)">Saha Görevlisi (Gönüllü)</span>
-							<span class="tl-date" data-tr="Ağustos – Eylül 2026" data-en="Aug – Sep 2026">Ağustos – Eylül 2026</span>
+					<!-- 06 AKILLI GÖZLÜK (no logo image, clean minimal icon) -->
+					<article class="work-card reveal" data-project="gozluk" data-cursor="İNCELE" tabindex="0">
+						<div class="work-media">
+							<img src="images/gallery/gozluk-1.jpg" alt="Akıllı Gözlük Arduino ve OLED donanım prototipi" loading="lazy" />
+							<div class="work-media-overlay"></div>
+							<div class="work-top-badges">
+								<span class="work-num mono">06 / 2022</span>
+								<span class="work-photos-pill mono"><i class="fas fa-images"></i> 3 <span data-tr="FOTO" data-en="PHOTOS">FOTO</span></span>
+							</div>
+							<div class="work-logo-badge logo-empty" aria-hidden="true">
+								<i class="fas fa-glasses"></i>
+							</div>
 						</div>
-						<div class="tl-org" data-tr="TÜBİTAK Uluslararası Elektrikli Araç Yarışması · T3 Vakfı" data-en="TÜBİTAK International Electric Vehicle Competition · T3 Foundation">TÜBİTAK Uluslararası Elektrikli Araç Yarışması · T3 Vakfı</div>
-					</div>
+						<div class="work-body">
+							<div class="work-award mono">
+								<i class="fas fa-trophy"></i>
+								<span data-tr="TÜBİTAK 4006 · OKUL BİRİNCİLİĞİ" data-en="TÜBİTAK 4006 · SCHOOL 1ST PLACE">TÜBİTAK 4006 · OKUL BİRİNCİLİĞİ</span>
+							</div>
+							<h3 data-tr="Akıllı Gözlük" data-en="Smart Glasses">Akıllı Gözlük</h3>
+							<p data-tr="Arduino ve mikro OLED ekran tabanlı giyilebilir akıllı gözlük prototipi. Gebze Anadolu Lisesi TÜBİTAK 4006 Bilim Fuarı'nda okul birinciliği kazandı." data-en="Wearable smart glasses prototype powered by Arduino and micro OLED display. Awarded 1st place at Gebze Anatolian High School's TÜBİTAK 4006 Science Fair.">
+								Arduino ve mikro OLED ekran tabanlı giyilebilir akıllı gözlük prototipi. Gebze Anadolu Lisesi TÜBİTAK 4006 Bilim Fuarı'nda okul birinciliği kazandı.
+							</p>
+							<div class="work-tags">
+								<span>Arduino</span>
+								<span>OLED</span>
+								<span>TÜBİTAK 4006</span>
+							</div>
+							<div class="work-foot">
+								<span class="work-cta mono"><span data-tr="GALERİYİ AÇ" data-en="OPEN GALLERY">GALERİYİ AÇ</span> <i class="fas fa-arrow-right"></i></span>
+							</div>
+						</div>
+					</article>
 
-					<div class="tl-item">
-						<div class="tl-top">
-							<span class="tl-role" data-tr="Saha Görevlisi (Gönüllü)" data-en="Field Staff (Volunteer)">Saha Görevlisi (Gönüllü)</span>
-							<span class="tl-date" data-tr="Ağustos 2026" data-en="Aug 2026">Ağustos 2026</span>
-						</div>
-						<div class="tl-org" data-tr="Bilişim Vadisi Binek Araç Otonom Yarışması · T3 Vakfı" data-en="Bilişim Vadisi Passenger Car Autonomous Competition · T3 Foundation">Bilişim Vadisi Binek Araç Otonom Yarışması · T3 Vakfı</div>
-					</div>
 				</div>
 			</div>
 		</section>
 
-		<!-- ===================== Projects ===================== -->
-		<section id="projects">
+		<!-- ===================== T3 VAKFI & FIELD (Lando Off-Track Filmstrip + Roles) ===================== -->
+		<section id="field" class="sec-field">
 			<div class="wrap">
-				<div class="section-head reveal">
-					<span class="eyebrow" data-tr="Projeler" data-en="Projects">Projeler</span>
-					<h2 class="title" data-tr="Geliştirdiğim uygulamalar ve sistemler" data-en="Apps and systems I've built">Geliştirdiğim uygulamalar ve sistemler</h2>
-				</div>
-
-				<div class="grid-3">
-					<article class="card project reveal" tabindex="0">
-						<div class="p-inner">
-							<div class="p-face p-front">
-								<div class="p-top">
-									<span class="p-index">01</span>
-									<span class="p-year">2025</span>
-								</div>
-								<div class="p-head">
-									<div class="p-icon"><i class="fas fa-ship"></i></div>
-									<h3>Bahtiyar</h3>
-								</div>
-								<div class="p-result">
-									<i class="fas fa-trophy"></i>
-									<span data-tr="TEKNOFEST 2025 Mavi Vatan · Türkiye 14.'sü" data-en="TEKNOFEST 2025 Blue Homeland · 14th in Turkey">TEKNOFEST 2025 Mavi Vatan · Türkiye 14.'sü</span>
-								</div>
-								<span class="p-hint"><i class="fas fa-rotate"></i><span data-tr="Detaylar" data-en="Details">Detaylar</span></span>
-							</div>
-							<div class="p-face p-back">
-								<div class="p-back-head"><div class="p-bigicon"><i class="fas fa-ship"></i></div><div class="p-back-title"><h3>Bahtiyar</h3><span class="p-year">2025</span></div></div>
-								<p data-tr="İnsansız deniz aracının kaptanlığını yaparak mekanik ve elektrik aksamın inşasında aktif rol aldım. TEKNOFEST 2025 Mavi Vatan yarışmasında Türkiye 14.'sü." data-en="I captained the unmanned surface vehicle and took an active role in building its mechanical and electrical components. Placed 14th in Turkey at the TEKNOFEST 2025 Mavi Vatan competition.">İnsansız deniz aracının kaptanlığını yaparak mekanik ve elektrik aksamın inşasında aktif rol aldım. TEKNOFEST 2025 Mavi Vatan yarışmasında Türkiye 14.'sü.</p>
-								<div class="tags">
-									<span class="tag">OpenCV</span>
-									<span class="tag" data-tr="Gömülü Sistemler" data-en="Embedded Systems">Gömülü Sistemler</span>
-									<span class="tag" data-tr="İnsansız Deniz Aracı" data-en="Unmanned Marine Vehicle">İnsansız Deniz Aracı</span>
-								</div>
-								<div class="p-links">
-									<a href="https://lnkd.in/p/d5PGdm43" target="_blank" rel="noopener"><i class="fas fa-link"></i> <span data-tr="Detaylar" data-en="Details">Detaylar</span></a>
-								</div>
-							</div>
-						</div>
-					</article>
-
-					<article class="card project reveal" tabindex="0">
-						<div class="p-inner">
-							<div class="p-face p-front">
-								<div class="p-top">
-									<span class="p-index">02</span>
-									<span class="p-year">2024</span>
-								</div>
-								<div class="p-head">
-									<div class="p-icon"><i class="fas fa-leaf"></i></div>
-									<h3>Zerover</h3>
-								</div>
-								<div class="p-result">
-									<i class="fas fa-rocket"></i>
-									<span data-tr="Antalya Akdeniz TEKNOFEST · Türkiye Finalisti" data-en="Antalya Akdeniz TEKNOFEST · Turkey Finalist">Antalya Akdeniz TEKNOFEST · Türkiye Finalisti</span>
-								</div>
-								<span class="p-hint"><i class="fas fa-rotate"></i><span data-tr="Detaylar" data-en="Details">Detaylar</span></span>
-							</div>
-							<div class="p-face p-back">
-								<div class="p-back-head"><div class="p-bigicon"><i class="fas fa-leaf"></i></div><div class="p-back-title"><h3>Zerover</h3><span class="p-year">2024</span></div></div>
-								<p data-tr="Satın alınan ürünlerin karbon ayak izini hesaplayıp gösteren mobil uygulama. Antalya Akdeniz Teknofest Fikir Maratonu'nda Türkiye finalistine kaldı." data-en="A mobile app that calculates and visualizes the carbon footprint of purchased products. Reached the Turkey finals at the Antalya Akdeniz Teknofest Idea Marathon.">Satın alınan ürünlerin karbon ayak izini hesaplayıp gösteren mobil uygulama. Antalya Akdeniz Teknofest Fikir Maratonu'nda Türkiye finalistine kaldı.</p>
-								<div class="tags">
-									<span class="tag">Flutter</span>
-									<span class="tag" data-tr="Girişimcilik" data-en="Entrepreneurship">Girişimcilik</span>
-									<span class="tag" data-tr="Sürdürülebilirlik" data-en="Sustainability">Sürdürülebilirlik</span>
-								</div>
-								<div class="p-links">
-									<a href="https://lnkd.in/p/dVMBn4a8" target="_blank" rel="noopener"><i class="fas fa-link"></i> <span data-tr="Detaylar" data-en="Details">Detaylar</span></a>
-								</div>
-							</div>
-						</div>
-					</article>
-
-					<article class="card project reveal" tabindex="0">
-						<div class="p-inner">
-							<div class="p-face p-front">
-								<div class="p-top">
-									<span class="p-index">03</span>
-									<span class="p-year">2024</span>
-								</div>
-								<div class="p-head">
-									<div class="p-icon"><i class="fas fa-paw"></i></div>
-									<h3>Patily</h3>
-								</div>
-								<div class="p-result">
-									<i class="fas fa-medal"></i>
-									<span data-tr="TÜBİTAK 2242 · Türkiye Finalisti" data-en="TÜBİTAK 2242 · Turkey Finalist">TÜBİTAK 2242 · Türkiye Finalisti</span>
-								</div>
-								<span class="p-hint"><i class="fas fa-rotate"></i><span data-tr="Detaylar" data-en="Details">Detaylar</span></span>
-							</div>
-							<div class="p-face p-back">
-								<div class="p-back-head"><div class="p-bigicon"><i class="fas fa-paw"></i></div><div class="p-back-title"><h3>Patily</h3><span class="p-year">2024</span></div></div>
-								<p data-tr="TÜBİTAK 2242 yarışmasında Türkiye finalisti olan evcil hayvan sahiplendirme ve takip mobil uygulaması." data-en="A pet adoption and tracking mobile app that became a Turkey finalist in the TÜBİTAK 2242 competition.">TÜBİTAK 2242 yarışmasında Türkiye finalisti olan evcil hayvan sahiplendirme ve takip mobil uygulaması.</p>
-								<div class="tags">
-									<span class="tag">Flutter</span>
-									<span class="tag">TÜBİTAK 2242</span>
-								</div>
-								<div class="p-links">
-									<a href="https://www.instagram.com/p/C1VEKVfMYU2/?utm_source=ig_web_copy_link" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> <span data-tr="Instagram" data-en="Instagram">Instagram</span></a>
-								</div>
-							</div>
-						</div>
-					</article>
-
-					<article class="card project reveal" tabindex="0">
-						<div class="p-inner">
-							<div class="p-face p-front">
-								<div class="p-top">
-									<span class="p-index">04</span>
-									<span class="p-year">2023</span>
-								</div>
-								<div class="p-head">
-									<div class="p-icon"><i class="fas fa-ban"></i></div>
-									<h3 data-tr="Ürün Listesi (Boykot)" data-en="Product List (Boycott)">Ürün Listesi (Boykot)</h3>
-								</div>
-								<div class="p-result">
-									<i class="fas fa-circle-check"></i>
-									<span data-tr="3 mağazada yayında" data-en="Live on 3 stores">3 mağazada yayında</span>
-								</div>
-								<span class="p-hint"><i class="fas fa-rotate"></i><span data-tr="Detaylar" data-en="Details">Detaylar</span></span>
-							</div>
-							<div class="p-face p-back">
-								<div class="p-back-head"><div class="p-bigicon"><i class="fas fa-ban"></i></div><div class="p-back-title"><h3 data-tr="Ürün Listesi (Boykot)" data-en="Product List (Boycott)">Ürün Listesi (Boykot)</h3><span class="p-year">2023</span></div></div>
-								<p data-tr="Karaman Gençlik Merkezi talebiyle, boykot edilecek ürünleri listeleyen mobil uygulama. Google Play, App Store ve App Gallery'de yayında." data-en="A mobile app listing products to boycott, built at the request of the Karaman Youth Center. Published on Google Play, the App Store and App Gallery.">Karaman Gençlik Merkezi talebiyle, boykot edilecek ürünleri listeleyen mobil uygulama. Google Play, App Store ve App Gallery'de yayında.</p>
-								<div class="tags">
-									<span class="tag">Flutter</span>
-									<span class="tag" data-tr="Yayında" data-en="Live">Yayında</span>
-								</div>
-								<div class="p-links">
-									<a href="https://play.google.com/store/apps/dev?id=5489862937280076982" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Google Play</a>
-									<a href="https://apps.apple.com/us/app/boycott-app/id6807365965" target="_blank" rel="noopener"><i class="fab fa-apple"></i> App Store</a>
-									<a href="https://appgallery.huawei.com/app/C110316009" target="_blank" rel="noopener"><i class="fas fa-mobile-alt"></i> App Gallery</a>
-								</div>
-							</div>
-						</div>
-					</article>
-
-					<article class="card project reveal" tabindex="0">
-						<div class="p-inner">
-							<div class="p-face p-front">
-								<div class="p-top">
-									<span class="p-index">05</span>
-									<span class="p-year">2022</span>
-								</div>
-								<div class="p-head">
-									<div class="p-icon"><i class="fas fa-book"></i></div>
-									<h3>Kitap Takasla</h3>
-								</div>
-								<div class="p-result">
-									<i class="fas fa-medal"></i>
-									<span data-tr="TÜBİTAK 2204-A · Marmara Bölge İkincisi" data-en="TÜBİTAK 2204-A · Marmara Region 2nd Place">TÜBİTAK 2204-A · Marmara Bölge İkincisi</span>
-								</div>
-								<span class="p-hint"><i class="fas fa-rotate"></i><span data-tr="Detaylar" data-en="Details">Detaylar</span></span>
-							</div>
-							<div class="p-face p-back">
-								<div class="p-back-head"><div class="p-bigicon"><i class="fas fa-book"></i></div><div class="p-back-title"><h3>Kitap Takasla</h3><span class="p-year">2022</span></div></div>
-								<p data-tr="TÜBİTAK 2204-A'da Türkiye lise kategorisinde Marmara Bölge İkincisi olan kitap takas mobil uygulaması." data-en="A book-swapping mobile app that won 2nd place in the Marmara Region in the high-school category at TÜBİTAK 2204-A.">TÜBİTAK 2204-A'da Türkiye lise kategorisinde Marmara Bölge İkincisi olan kitap takas mobil uygulaması.</p>
-								<div class="tags">
-									<span class="tag" data-tr="Mobil Uygulama" data-en="Mobile App">Mobil Uygulama</span>
-									<span class="tag">TÜBİTAK 2204-A</span>
-								</div>
-							</div>
-						</div>
-					</article>
-
-					<article class="card project reveal" tabindex="0">
-						<div class="p-inner">
-							<div class="p-face p-front">
-								<div class="p-top">
-									<span class="p-index">06</span>
-									<span class="p-year">2022</span>
-								</div>
-								<div class="p-head">
-									<div class="p-icon"><i class="fas fa-glasses"></i></div>
-									<h3 data-tr="Akıllı Gözlük" data-en="Smart Glasses">Akıllı Gözlük</h3>
-								</div>
-								<div class="p-result">
-									<i class="fas fa-trophy"></i>
-									<span data-tr="TÜBİTAK 4006 · Okul Birinciliği" data-en="TÜBİTAK 4006 · School 1st Place">TÜBİTAK 4006 · Okul Birinciliği</span>
-								</div>
-								<span class="p-hint"><i class="fas fa-rotate"></i><span data-tr="Detaylar" data-en="Details">Detaylar</span></span>
-							</div>
-							<div class="p-face p-back">
-								<div class="p-back-head"><div class="p-bigicon"><i class="fas fa-glasses"></i></div><div class="p-back-title"><h3 data-tr="Akıllı Gözlük" data-en="Smart Glasses">Akıllı Gözlük</h3><span class="p-year">2022</span></div></div>
-								<p data-tr="2022 yılında geliştirdiğimiz akıllı gözlük projesi; TÜBİTAK 4006 Bilim Fuarı'nda okul birinciliği kazandı." data-en="The smart glasses project we developed in 2022; it won 1st place at our school in the TÜBİTAK 4006 Science Fair.">2022 yılında geliştirdiğimiz akıllı gözlük projesi; TÜBİTAK 4006 Bilim Fuarı'nda okul birinciliği kazandı.</p>
-								<div class="tags">
-									<span class="tag" data-tr="Okul Birinciliği" data-en="School 1st Place">Okul Birinciliği</span>
-									<span class="tag">TÜBİTAK 4006</span>
-								</div>
-							</div>
-						</div>
-					</article>
-				</div>
-			</div>
-		</section>
-
-		<!-- ===================== Showreel (pinned scroll scenes) ===================== -->
-		<section class="reel" id="reel" aria-label="Showreel">
-			<div class="reel-track">
-				<div class="reel-stage">
-					<div class="wrap reel-inner">
-						<div class="reel-hud">
-							<span class="eyebrow" data-tr="Nasıl çalışıyorum" data-en="How I work">Nasıl çalışıyorum</span>
-						</div>
-
-						<article class="scene" data-scene="0">
-							<div class="scene-copy">
-								<span class="scene-num">01</span>
-								<h3 class="scene-title" data-split data-tr="Keşfet" data-en="Discover">Keşfet</h3>
-								<p data-tr="TEKNOFEST ve fikir maratonlarında üretmeye başladım. Mavi Vatan'da insansız deniz aracının kaptanlığını yaparak takımı sahaya taşıdım." data-en="I started building at TEKNOFEST and idea marathons. I captained the unmanned surface vehicle at Blue Homeland and led the team on the field.">TEKNOFEST ve fikir maratonlarında üretmeye başladım. Mavi Vatan'da insansız deniz aracının kaptanlığını yaparak takımı sahaya taşıdım.</p>
-								<div class="scene-list">
-									<span><i class="fas fa-trophy"></i> TEKNOFEST 2025</span>
-									<span><i class="fas fa-ship"></i> Mavi Vatan</span>
-									<span><i class="fas fa-flag"></i> <span data-tr="Türkiye 14.'sü" data-en="14th in Turkey">Türkiye 14.'sü</span></span>
-								</div>
-							</div>
-							<div class="scene-visual">
-								<div class="scene-card">
-									<div class="scene-face">
-										<i class="fas fa-ship"></i>
-										<b>14.</b>
-										<span data-tr="Türkiye · Mavi Vatan" data-en="Türkiye · Blue Homeland">Türkiye · Mavi Vatan</span>
-									</div>
-									<div class="scene-lid"><i class="fas fa-ship"></i></div>
-								</div>
-							</div>
-						</article>
-
-						<article class="scene" data-scene="1">
-							<div class="scene-copy">
-								<span class="scene-num">02</span>
-								<h3 class="scene-title" data-split data-tr="İnşa Et" data-en="Build">İnşa Et</h3>
-								<p data-tr="Deneyap Teknoloji Atölyeleri'nde T3 Vakfı eğitmeni ve mentoru olarak gençlere Flutter, gömülü sistemler ve bilgisayarlı görü öğretiyorum." data-en="As a T3 Foundation instructor and mentor at Deneyap Technology Workshops, I teach young people Flutter, embedded systems and computer vision.">Deneyap Teknoloji Atölyeleri'nde T3 Vakfı eğitmeni ve mentoru olarak gençlere Flutter, gömülü sistemler ve bilgisayarlı görü öğretiyorum.</p>
-								<div class="scene-list">
-									<span><i class="fas fa-mobile-alt"></i> Flutter</span>
-									<span><i class="fas fa-eye"></i> OpenCV</span>
-									<span><i class="fas fa-microchip"></i> <span data-tr="Gömülü Sistemler" data-en="Embedded Systems">Gömülü Sistemler</span></span>
-								</div>
-							</div>
-							<div class="scene-visual">
-								<div class="scene-card">
-									<div class="scene-face">
-										<i class="fas fa-chalkboard-user"></i>
-										<b>3+</b>
-										<span data-tr="yıl eğitmenlik" data-en="years teaching">yıl eğitmenlik</span>
-									</div>
-									<div class="scene-lid"><i class="fas fa-chalkboard-user"></i></div>
-								</div>
-							</div>
-						</article>
-
-						<article class="scene" data-scene="2">
-							<div class="scene-copy">
-								<span class="scene-num">03</span>
-								<h3 class="scene-title" data-split data-tr="Yayınla" data-en="Ship">Yayınla</h3>
-								<p data-tr="Geliştirdiğim mobil uygulamaları Google Play, App Store ve App Gallery'de yayınlıyor, kullanıcılarla buluşturuyorum." data-en="I publish the mobile apps I build on Google Play, the App Store and App Gallery, putting them in users' hands.">Geliştirdiğim mobil uygulamaları Google Play, App Store ve App Gallery'de yayınlıyor, kullanıcılarla buluşturuyorum.</p>
-								<div class="scene-list">
-									<span><i class="fab fa-apple"></i> App Store</span>
-									<span><i class="fab fa-google-play"></i> Google Play</span>
-									<span><i class="fas fa-mobile-alt"></i> App Gallery</span>
-								</div>
-							</div>
-							<div class="scene-visual">
-								<div class="scene-card">
-									<div class="scene-face">
-										<i class="fas fa-rocket"></i>
-										<b>3</b>
-										<span data-tr="mağazada yayında" data-en="stores live">mağazada yayında</span>
-									</div>
-									<div class="scene-lid"><i class="fas fa-rocket"></i></div>
-								</div>
-							</div>
-						</article>
-
-						<div class="reel-progress" aria-hidden="true"><i></i><i></i><i></i></div>
+				<div class="sec-head-row reveal">
+					<div>
+						<span class="sec-index mono">03 // <span data-tr="T3 VAKFI &amp; SAHA" data-en="T3 FOUNDATION &amp; FIELD">T3 VAKFI &amp; SAHA</span></span>
+						<h2 class="display-lg" data-tr="Eğitmenlik, Jüri &amp; Saha." data-en="Instructing, Jury &amp; Field.">Eğitmenlik, Jüri &amp; Saha.</h2>
 					</div>
+					<p class="sec-sub" data-tr="Deneyap Teknoloji Atölyeleri, TÜBİTAK Elektrikli Araç Yarışları ve Bilişim Vadisi otonom pistlerinden gerçek kareler." data-en="Moments from Deneyap Technology Workshops, TÜBİTAK Electric Vehicle Races and Bilişim Vadisi autonomous tracks.">
+						Deneyap Teknoloji Atölyeleri, TÜBİTAK Elektrikli Araç Yarışları ve Bilişim Vadisi otonom pistlerinden gerçek kareler.
+					</p>
 				</div>
 			</div>
-		</section>
 
-		<!-- ===================== Awards ===================== -->
-		<section id="awards">
+			<!-- Horizontal Editorial Filmstrip (7 T3 photos) -->
+			<div class="filmstrip-wrap reveal" data-filmstrip data-cursor="SÜRÜKLE">
+				<div class="filmstrip-track">
+					<figure class="film-item" data-lightbox-src="images/gallery/t3-1.jpg" data-lightbox-tr="TEKNOFEST Robotaksi Binek Otonom Araç Yarışması · Bilişim Vadisi" data-lightbox-en="TEKNOFEST Robotaxi Autonomous Vehicle Competition · Bilişim Vadisi">
+						<img src="images/gallery/t3-1.jpg" alt="TEKNOFEST Robotaksi Bilişim Vadisi" loading="lazy" />
+						<figcaption class="mono"><span>01</span><em data-tr="Robotaksi · Bilişim Vadisi" data-en="Robotaxi · Bilişim Vadisi">Robotaksi · Bilişim Vadisi</em></figcaption>
+					</figure>
+					<figure class="film-item" data-lightbox-src="images/gallery/t3-2.jpg" data-lightbox-tr="Uluslararası Elektrikli Araç &amp; Hyperloop Sahnesi · TÜBİTAK Gebze" data-lightbox-en="International Electric Vehicle &amp; Hyperloop Stage · TÜBİTAK Gebze">
+						<img src="images/gallery/t3-2.jpg" alt="TEKNOFEST Elektrikli Araç ve Hyperloop sahnesi" loading="lazy" />
+						<figcaption class="mono"><span>02</span><em data-tr="Elektrikli Araç &amp; Hyperloop" data-en="Electric Vehicle &amp; Hyperloop">Elektrikli Araç &amp; Hyperloop</em></figcaption>
+					</figure>
+					<figure class="film-item" data-lightbox-src="images/gallery/t3-3.jpg" data-lightbox-tr="T3 Vakfı &amp; TÜBİTAK Saha Ekibi · Gebze Pisti" data-lightbox-en="T3 Foundation &amp; TÜBİTAK Field Crew · Gebze Track">
+						<img src="images/gallery/t3-3.jpg" alt="T3 Vakfı ve TÜBİTAK saha ekibi" loading="lazy" />
+						<figcaption class="mono"><span>03</span><em data-tr="T3 Saha Görevlisi Ekibi" data-en="T3 Field Staff Crew">T3 Saha Görevlisi Ekibi</em></figcaption>
+					</figure>
+					<figure class="film-item" data-lightbox-src="images/gallery/t3-4.jpg" data-lightbox-tr="Bilişim Vadisi Otonom Araç Yarışması · Saha Operasyonu" data-lightbox-en="Bilişim Vadisi Autonomous Vehicle Race · Field Ops">
+						<img src="images/gallery/t3-4.jpg" alt="Bilişim Vadisi otonom araç saha görevi" loading="lazy" />
+						<figcaption class="mono"><span>04</span><em data-tr="Otonom Pist Operasyonu" data-en="Autonomous Track Ops">Otonom Pist Operasyonu</em></figcaption>
+					</figure>
+					<figure class="film-item" data-lightbox-src="images/gallery/t3-5.jpg" data-lightbox-tr="Uluslararası Elektrikli Araç Yarışları · 31 Ağustos – 6 Eylül 2026" data-lightbox-en="International Electric Vehicle Races · Aug 31 – Sep 6, 2026">
+						<img src="images/gallery/t3-5.jpg" alt="Uluslararası Elektrikli Araç Yarışları Gebze" loading="lazy" />
+						<figcaption class="mono"><span>05</span><em data-tr="TÜBİTAK Gebze · 2026" data-en="TÜBİTAK Gebze · 2026">TÜBİTAK Gebze · 2026</em></figcaption>
+					</figure>
+					<figure class="film-item" data-lightbox-src="images/gallery/t3-6.jpg" data-lightbox-tr="TEKNOFEST Pist Ekibi · Gönüllü Saha Görevi" data-lightbox-en="TEKNOFEST Track Crew · Volunteer Field Duty">
+						<img src="images/gallery/t3-6.jpg" alt="TEKNOFEST saha görevlileri" loading="lazy" />
+						<figcaption class="mono"><span>06</span><em data-tr="TEKNOFEST Gönüllülük" data-en="TEKNOFEST Volunteering">TEKNOFEST Gönüllülük</em></figcaption>
+					</figure>
+					<figure class="film-item" data-lightbox-src="images/gallery/t3-7.jpg" data-lightbox-tr="TEKNOFEST Ödül Alanı · Saha Hatırası" data-lightbox-en="TEKNOFEST Award Zone · Field Memory">
+						<img src="images/gallery/t3-7.jpg" alt="TEKNOFEST ödül alanı hatırası" loading="lazy" />
+						<figcaption class="mono"><span>07</span><em data-tr="TEKNOFEST Saha Anı" data-en="TEKNOFEST Field Moment">TEKNOFEST Saha Anı</em></figcaption>
+					</figure>
+				</div>
+			</div>
+
+			<!-- Experience Ledger -->
 			<div class="wrap">
-				<div class="section-head reveal">
-					<span class="eyebrow" data-tr="Başarılar" data-en="Awards">Başarılar</span>
-					<h2 class="title" data-tr="Yarışmalar ve dereceler" data-en="Competitions &amp; rankings">Yarışmalar ve dereceler</h2>
-				</div>
-
-				<div class="award-list reveal">
-					<div class="award">
-						<div class="medal"><i class="fas fa-trophy"></i></div>
-						<div>
-							<div class="a-title" data-tr="TEKNOFEST 2025 Mavi Vatan — İnsansız Deniz Aracı" data-en="TEKNOFEST 2025 Mavi Vatan — Unmanned Marine Vehicle">TEKNOFEST 2025 Mavi Vatan — İnsansız Deniz Aracı</div>
-							<div class="a-sub" data-tr="Ağustos 2025" data-en="August 2025">Ağustos 2025</div>
-						</div>
-						<div class="a-rank" data-tr="Türkiye 14.'sü" data-en="14th in Turkey">Türkiye 14.'sü</div>
+				<div class="exp-ledger reveal">
+					<div class="exp-row">
+						<span class="exp-date mono" data-tr="EKİM 2026 – DEVAM" data-en="OCT 2026 – PRESENT">EKİM 2026 – DEVAM</span>
+						<strong class="exp-role" data-tr="Eğitmen" data-en="Instructor">Eğitmen</strong>
+						<span class="exp-org">T3 Vakfı</span>
 					</div>
-
-					<div class="award">
-						<div class="medal"><i class="fas fa-medal"></i></div>
-						<div>
-							<div class="a-title" data-tr="Teknofest Üniversite Öğrencileri Kutup Projeleri" data-en="Teknofest University Students Polar Projects">Teknofest Üniversite Öğrencileri Kutup Projeleri</div>
-							<div class="a-sub" data-tr="Ağustos 2024" data-en="August 2024">Ağustos 2024</div>
-						</div>
-						<div class="a-rank" data-tr="Türkiye 10.'su" data-en="10th in Turkey">Türkiye 10.'su</div>
+					<div class="exp-row">
+						<span class="exp-date mono" data-tr="EYLÜL 2026" data-en="SEP 2026">EYLÜL 2026</span>
+						<strong class="exp-role" data-tr="Jüri Üyesi" data-en="Jury Member">Jüri Üyesi</strong>
+						<span class="exp-org" data-tr="Kocaeli Deneyap Teknoloji Atölyeleri Uygulama Seçme Sınavı" data-en="Kocaeli Deneyap Technology Workshops Practical Selection Exam">Kocaeli Deneyap Teknoloji Atölyeleri Uygulama Seçme Sınavı</span>
 					</div>
-
-					<div class="award">
-						<div class="medal"><i class="fas fa-rocket"></i></div>
-						<div>
-							<div class="a-title" data-tr="Antalya Akdeniz Teknofest — Fikir Maratonu" data-en="Antalya Akdeniz Teknofest — Idea Marathon">Antalya Akdeniz Teknofest — Fikir Maratonu</div>
-							<div class="a-sub" data-tr="Girişimcilik yarışması · Ağustos 2024" data-en="Entrepreneurship competition · August 2024">Girişimcilik yarışması · Ağustos 2024</div>
-						</div>
-						<div class="a-rank" data-tr="Türkiye Finalisti" data-en="Turkey Finalist">Türkiye Finalisti</div>
+					<div class="exp-row">
+						<span class="exp-date mono" data-tr="AĞUSTOS – EYLÜL 2026" data-en="AUG – SEP 2026">AĞUSTOS – EYLÜL 2026</span>
+						<strong class="exp-role" data-tr="Saha Görevlisi (Gönüllü)" data-en="Field Staff (Volunteer)">Saha Görevlisi (Gönüllü)</strong>
+						<span class="exp-org" data-tr="TÜBİTAK Uluslararası Elektrikli Araç Yarışması · T3 Vakfı" data-en="TÜBİTAK International Electric Vehicle Race · T3 Foundation">TÜBİTAK Uluslararası Elektrikli Araç Yarışması · T3 Vakfı</span>
 					</div>
-
-					<div class="award">
-						<div class="medal"><i class="fas fa-star"></i></div>
-						<div>
-							<div class="a-title" data-tr="Konya MÜSİAD Young Business Academy" data-en="Konya MÜSİAD Young Business Academy">Konya MÜSİAD Young Business Academy</div>
-							<div class="a-sub" data-tr="Kasım 2023" data-en="November 2023">Kasım 2023</div>
-						</div>
-						<div class="a-rank" data-tr="Yarışmacı" data-en="Competitor">Yarışmacı</div>
+					<div class="exp-row">
+						<span class="exp-date mono" data-tr="AĞUSTOS 2026" data-en="AUG 2026">AĞUSTOS 2026</span>
+						<strong class="exp-role" data-tr="Saha Görevlisi (Gönüllü)" data-en="Field Staff (Volunteer)">Saha Görevlisi (Gönüllü)</strong>
+						<span class="exp-org" data-tr="Bilişim Vadisi Binek Araç Otonom Yarışması · T3 Vakfı" data-en="Bilişim Vadisi Passenger Car Autonomous Race · T3 Foundation">Bilişim Vadisi Binek Araç Otonom Yarışması · T3 Vakfı</span>
 					</div>
-
-					<div class="award">
-						<div class="medal"><i class="fas fa-award"></i></div>
-						<div>
-							<div class="a-title" data-tr="TÜBİTAK 4006 — Okul Birinciliği" data-en="TÜBİTAK 4006 — School 1st Place">TÜBİTAK 4006 — Okul Birinciliği</div>
-							<div class="a-sub" data-tr="Akıllı Gözlük projesi · Kasım 2022" data-en="Smart Glasses project · November 2022">Akıllı Gözlük projesi · Kasım 2022</div>
-						</div>
-						<div class="a-rank" data-tr="Birincilik" data-en="1st Place">Birincilik</div>
+					<div class="exp-row">
+						<span class="exp-date mono" data-tr="MAYIS 2026 – DEVAM" data-en="MAY 2026 – PRESENT">MAYIS 2026 – DEVAM</span>
+						<strong class="exp-role" data-tr="Proje Danışmanı" data-en="Project Advisor">Proje Danışmanı</strong>
+						<span class="exp-org" data-tr="T3 Vakfı · Karaman Gençlik Merkezi Deneyap Atölyeleri" data-en="T3 Foundation · Karaman Youth Center Deneyap Workshops">T3 Vakfı · Karaman Gençlik Merkezi Deneyap Atölyeleri</span>
 					</div>
-
-					<div class="award">
-						<div class="medal"><i class="fas fa-flask"></i></div>
-						<div>
-							<div class="a-title" data-tr="Kocaeli Bilim Festivali" data-en="Kocaeli Science Festival">Kocaeli Bilim Festivali</div>
-							<div class="a-sub" data-tr="Haziran 2022" data-en="June 2022">Haziran 2022</div>
-						</div>
-						<div class="a-rank" data-tr="Yarışmacı" data-en="Competitor">Yarışmacı</div>
+					<div class="exp-row">
+						<span class="exp-date mono" data-tr="OCAK – EKİM 2026" data-en="JAN – OCT 2026">OCAK – EKİM 2026</span>
+						<strong class="exp-role" data-tr="Sen Geleceksin Programı" data-en="Sen Geleceksin Program">Sen Geleceksin Programı</strong>
+						<span class="exp-org" data-tr="T3 Vakfı · Karaman Gençlik Merkezi Deneyap Atölyeleri" data-en="T3 Foundation · Karaman Youth Center Deneyap Workshops">T3 Vakfı · Karaman Gençlik Merkezi Deneyap Atölyeleri</span>
 					</div>
-
-					<div class="award">
-						<div class="medal"><i class="fas fa-medal"></i></div>
-						<div>
-							<div class="a-title" data-tr="TÜBİTAK 2204-A — Marmara Bölge İkinciliği" data-en="TÜBİTAK 2204-A — Marmara Region 2nd Place">TÜBİTAK 2204-A — Marmara Bölge İkinciliği</div>
-							<div class="a-sub" data-tr="Mart 2022" data-en="March 2022">Mart 2022</div>
-						</div>
-						<div class="a-rank" data-tr="Bölge İkinciliği" data-en="Regional 2nd Place">Bölge İkinciliği</div>
+					<div class="exp-row">
+						<span class="exp-date mono" data-tr="ARALIK 2024 – HAZİRAN 2025" data-en="DEC 2024 – JUN 2025">ARALIK 2024 – HAZİRAN 2025</span>
+						<strong class="exp-role" data-tr="Mentör" data-en="Mentor">Mentör</strong>
+						<span class="exp-org" data-tr="T3 Vakfı · Karaman Gençlik Merkezi Deneyap Atölyeleri" data-en="T3 Foundation · Karaman Youth Center Deneyap Workshops">T3 Vakfı · Karaman Gençlik Merkezi Deneyap Atölyeleri</span>
+					</div>
+					<div class="exp-row">
+						<span class="exp-date mono" data-tr="OCAK 2023 – ARALIK 2024" data-en="JAN 2023 – DEC 2024">OCAK 2023 – ARALIK 2024</span>
+						<strong class="exp-role" data-tr="Eğitmen &amp; Mentör" data-en="Instructor &amp; Mentor">Eğitmen &amp; Mentör</strong>
+						<span class="exp-org" data-tr="T3 Vakfı · Karaman Gençlik Merkezi Deneyap Atölyeleri" data-en="T3 Foundation · Karaman Youth Center Deneyap Workshops">T3 Vakfı · Karaman Gençlik Merkezi Deneyap Atölyeleri</span>
 					</div>
 				</div>
 			</div>
 		</section>
 
-		<!-- ===================== Journey (map + timeline) ===================== -->
-		<!-- Fotoğraf eklemek için: ilgili .j-card içine <img src="images/journey/antalya.jpg" alt="..." /> ekleyin. -->
-		<section id="journey">
+		<!-- ===================== AWARDS (F1 Timing Board + Hover Image Preview) ===================== -->
+		<section id="awards" class="band-contrast">
 			<div class="wrap">
-				<div class="section-head reveal">
-					<span class="eyebrow" data-tr="Yolculuk" data-en="Journey">Yolculuk</span>
-					<h2 class="title" data-tr="Gittiğim şehirler, çalıştığım projeler" data-en="The cities I've been to, the projects I've worked on">Gittiğim şehirler, çalıştığım projeler</h2>
-					<p data-tr="Aşağı kaydırdıkça harita yarışmaların, gönüllülük ve eğitmenlik görevlerinin olduğu şehre doğru hareket eder." data-en="As you scroll down, the map flies to the city of each competition, volunteering and teaching role.">Aşağı kaydırdıkça harita yarışmaların, gönüllülük ve eğitmenlik görevlerinin olduğu şehre doğru hareket eder.</p>
+				<div class="sec-head reveal">
+					<span class="sec-index mono">04 // <span data-tr="YARIŞMALAR &amp; DERECELER" data-en="COMPETITIONS &amp; RANKINGS">YARIŞMALAR &amp; DERECELER</span></span>
+					<h2 class="display-lg" data-tr="Skor Tablosu." data-en="Track Record.">Skor Tablosu.</h2>
+				</div>
+
+				<div class="timing-board reveal" data-award-board>
+					<div class="timing-row" data-preview="images/gallery/bahtiyar-1.jpg">
+						<span class="t-year mono">2025</span>
+						<div class="t-info">
+							<strong data-tr="TEKNOFEST 2025 Mavi Vatan — İnsansız Deniz Aracı" data-en="TEKNOFEST 2025 Blue Homeland — Unmanned Surface Vehicle">TEKNOFEST 2025 Mavi Vatan — İnsansız Deniz Aracı</strong>
+							<span data-tr="Kapsül Bahtiyar · Tuzla, İstanbul" data-en="Kapsül Bahtiyar · Tuzla, İstanbul">Kapsül Bahtiyar · Tuzla, İstanbul</span>
+						</div>
+						<span class="t-rank mono" data-tr="TR #14" data-en="TR #14">TR #14</span>
+					</div>
+
+					<div class="timing-row" data-preview="images/gallery/zerover-2.jpg">
+						<span class="t-year mono">2024</span>
+						<div class="t-info">
+							<strong data-tr="TEKNOFEST Üniversite Öğrencileri Kutup Projeleri" data-en="TEKNOFEST University Students Polar Projects">TEKNOFEST Üniversite Öğrencileri Kutup Projeleri</strong>
+							<span data-tr="Ağustos 2024" data-en="August 2024">Ağustos 2024</span>
+						</div>
+						<span class="t-rank mono" data-tr="TR #10" data-en="TR #10">TR #10</span>
+					</div>
+
+					<div class="timing-row" data-preview="images/gallery/zerover-1.jpg">
+						<span class="t-year mono">2024</span>
+						<div class="t-info">
+							<strong data-tr="Antalya Akdeniz TEKNOFEST — Fikir Maratonu" data-en="Antalya Akdeniz TEKNOFEST — Idea Marathon">Antalya Akdeniz TEKNOFEST — Fikir Maratonu</strong>
+							<span data-tr="Zerover · Girişimcilik Yarışması" data-en="Zerover · Entrepreneurship Competition">Zerover · Girişimcilik Yarışması</span>
+						</div>
+						<span class="t-rank mono" data-tr="FİNALİST" data-en="FINALIST">FİNALİST</span>
+					</div>
+
+					<div class="timing-row" data-preview="images/gallery/patily-1.jpg">
+						<span class="t-year mono">2024</span>
+						<div class="t-info">
+							<strong data-tr="TÜBİTAK 2242 Üniversite Öğrencileri Araştırma Projeleri" data-en="TÜBİTAK 2242 University Research Projects">TÜBİTAK 2242 Üniversite Öğrencileri Araştırma Projeleri</strong>
+							<span data-tr="Patily · Mobil Uygulama" data-en="Patily · Mobile Application">Patily · Mobil Uygulama</span>
+						</div>
+						<span class="t-rank mono" data-tr="FİNALİST" data-en="FINALIST">FİNALİST</span>
+					</div>
+
+					<div class="timing-row" data-preview="images/gallery/patily-2.jpg">
+						<span class="t-year mono">2023</span>
+						<div class="t-info">
+							<strong data-tr="Konya MÜSİAD Young Business Academy" data-en="Konya MÜSİAD Young Business Academy">Konya MÜSİAD Young Business Academy</strong>
+							<span data-tr="Patily · Girişimcilik &amp; Sunum" data-en="Patily · Entrepreneurship &amp; Pitch">Patily · Girişimcilik &amp; Sunum</span>
+						</div>
+						<span class="t-rank mono" data-tr="PLAKET" data-en="HONOR">PLAKET</span>
+					</div>
+
+					<div class="timing-row" data-preview="images/gallery/gozluk-1.jpg">
+						<span class="t-year mono">2022</span>
+						<div class="t-info">
+							<strong data-tr="TÜBİTAK 4006 Bilim Fuarı — Akıllı Gözlük" data-en="TÜBİTAK 4006 Science Fair — Smart Glasses">TÜBİTAK 4006 Bilim Fuarı — Akıllı Gözlük</strong>
+							<span data-tr="Gebze Anadolu Lisesi · Kasım 2022" data-en="Gebze Anatolian High School · Nov 2022">Gebze Anadolu Lisesi · Kasım 2022</span>
+						</div>
+						<span class="t-rank mono" data-tr="1. LİK" data-en="1ST">1. LİK</span>
+					</div>
+
+					<div class="timing-row" data-preview="images/gallery/kitap-1.jpg">
+						<span class="t-year mono">2022</span>
+						<div class="t-info">
+							<strong data-tr="TÜBİTAK 2204-A — Kitap Takasla" data-en="TÜBİTAK 2204-A — Kitap Takasla">TÜBİTAK 2204-A — Kitap Takasla</strong>
+							<span data-tr="Marmara Bölge Yarışması · Mart 2022" data-en="Marmara Regional Competition · Mar 2022">Marmara Bölge Yarışması · Mart 2022</span>
+						</div>
+						<span class="t-rank mono" data-tr="BÖLGE #2" data-en="REG #2">BÖLGE #2</span>
+					</div>
+
+					<div class="timing-row" data-preview="images/gallery/gozluk-2.jpg">
+						<span class="t-year mono">2022</span>
+						<div class="t-info">
+							<strong data-tr="Kocaeli Bilim Festivali" data-en="Kocaeli Science Festival">Kocaeli Bilim Festivali</strong>
+							<span data-tr="Haziran 2022 · Kocaeli" data-en="June 2022 · Kocaeli">Haziran 2022 · Kocaeli</span>
+						</div>
+						<span class="t-rank mono" data-tr="YARIŞMACI" data-en="ENTRANCE">YARIŞMACI</span>
+					</div>
+				</div>
+			</div>
+			<!-- Floating hover preview image -->
+			<div class="award-float" data-award-float aria-hidden="true">
+				<img src="" alt="" />
+			</div>
+		</section>
+
+		<!-- ===================== JOURNEY (Photo Timeline + Esri Leaflet Map) ===================== -->
+		<section id="journey" class="sec-journey">
+			<div class="wrap">
+				<div class="sec-head reveal">
+					<span class="sec-index mono">05 // <span data-tr="YOLCULUK HARİTASI" data-en="JOURNEY MAP">YOLCULUK HARİTASI</span></span>
+					<h2 class="display-lg" data-tr="Şehirler, Pistler, Projeler." data-en="Cities, Tracks, Projects.">Şehirler, Pistler, Projeler.</h2>
+					<p class="sec-sub" data-tr="Kaydırdıkça harita yarışmaların, atölyelerin ve saha görevlerinin gerçekleştiği şehre uçar." data-en="As you scroll, the map flies to each city of competitions, workshops and field missions.">
+						Kaydırdıkça harita yarışmaların, atölyelerin ve saha görevlerinin gerçekleştiği şehre uçar.
+					</p>
 				</div>
 
 				<div class="journey">
 					<aside class="j-mapside">
-						<div id="journeyMap" class="j-map" role="img"
-							aria-label="Ahmet Recai Elcan'ın yolculuk haritası"></div>
-						<div class="j-hint">
-							<i class="fas fa-mouse-pointer"></i>
-							<span data-tr="Haritayı sürükleyebilir, + / − ile yakınlaştırabilirsiniz." data-en="You can drag the map and zoom with + / −.">Haritayı sürükleyebilir, + / − ile yakınlaştırabilirsiniz.</span>
+						<div id="journeyMap" class="j-map" role="img" aria-label="Ahmet Recai Elcan yolculuk haritası"></div>
+						<div class="j-hint mono">
+							<i class="fas fa-location-crosshairs"></i>
+							<span data-tr="Haritayı sürükleyebilir veya noktalara tıklayabilirsin." data-en="Drag the map or click any pin to jump.">Haritayı sürükleyebilir veya noktalara tıklayabilirsin.</span>
 						</div>
 					</aside>
 
 					<div class="j-timeline">
-						<div class="j-year reveal">2022</div>
+						<div class="j-year mono reveal">2022</div>
 
 						<article class="j-item reveal" data-lat="40.8028" data-lng="29.4306">
-							<div class="card j-card">
-								<div class="j-meta">
-									<span class="j-city"><i class="fas fa-map-marker-alt"></i> Gebze, Kocaeli</span>
-									<span class="j-date" data-tr="Mart – Haziran 2022" data-en="March – June 2022">Mart – Haziran 2022</span>
-								</div>
-								<h3 data-tr="İlk adımlar: TÜBİTAK 2204-A ve Kocaeli Bilim Festivali" data-en="First steps: TÜBİTAK 2204-A and the Kocaeli Science Festival">İlk adımlar: TÜBİTAK 2204-A ve Kocaeli Bilim Festivali</h3>
-								<p data-tr="Gebze Anadolu Lisesi'nde proje üretmeye başladım. TÜBİTAK 2204-A'da Marmara Bölgesi ikinciliği ve Kocaeli Bilim Festivali ile yarışma yolculuğum başladı." data-en="I started building projects at Gebze Anatolian High School. My competition journey began with 2nd place in the Marmara Region at TÜBİTAK 2204-A and the Kocaeli Science Festival.">Gebze Anadolu Lisesi'nde proje üretmeye başladım. TÜBİTAK 2204-A'da Marmara Bölgesi ikinciliği ve Kocaeli Bilim Festivali ile yarışma yolculuğum başladı.</p>
-								<div class="tags">
-									<span class="tag">TÜBİTAK 2204-A</span>
-									<span class="tag" data-tr="Kocaeli Bilim Festivali" data-en="Kocaeli Science Festival">Kocaeli Bilim Festivali</span>
+							<div class="j-card">
+								<div class="j-thumb"><img src="images/gallery/kitap-1.jpg" alt="TÜBİTAK 2204-A Kitap Takasla" loading="lazy" /></div>
+								<div class="j-content">
+									<div class="j-meta mono">
+										<span class="j-city"><i class="fas fa-map-marker-alt"></i> Gebze, Kocaeli</span>
+										<span class="j-date" data-tr="Mart – Haziran 2022" data-en="Mar – Jun 2022">Mart – Haziran 2022</span>
+									</div>
+									<h3 data-tr="İlk adımlar: TÜBİTAK 2204-A ve Kocaeli Bilim Festivali" data-en="First steps: TÜBİTAK 2204-A and Kocaeli Science Festival">İlk adımlar: TÜBİTAK 2204-A ve Kocaeli Bilim Festivali</h3>
+									<p data-tr="Gebze Anadolu Lisesi'nde Kitap Takasla ile TÜBİTAK 2204-A Marmara Bölge ikinciliği ve Kocaeli Bilim Festivali ile yarışma yolculuğum başladı." data-en="Started competing at Gebze Anatolian High School with Kitap Takasla (TÜBİTAK 2204-A Marmara 2nd place) and the Kocaeli Science Festival.">Gebze Anadolu Lisesi'nde Kitap Takasla ile TÜBİTAK 2204-A Marmara Bölge ikinciliği ve Kocaeli Bilim Festivali ile yarışma yolculuğum başladı.</p>
 								</div>
 							</div>
 						</article>
 
 						<article class="j-item reveal" data-lat="40.8028" data-lng="29.4306">
-							<div class="card j-card">
-								<div class="j-meta">
-									<span class="j-city"><i class="fas fa-map-marker-alt"></i> Gebze, Kocaeli</span>
-									<span class="j-date" data-tr="Kasım 2022" data-en="November 2022">Kasım 2022</span>
-								</div>
-								<h3 data-tr="Akıllı Gözlük ile TÜBİTAK 4006'da okul birinciliği" data-en="1st place at school in TÜBİTAK 4006 with Smart Glasses">Akıllı Gözlük ile TÜBİTAK 4006'da okul birinciliği</h3>
-								<p data-tr="Takım arkadaşlarımla geliştirdiğimiz akıllı gözlük projesi, TÜBİTAK 4006 Bilim Fuarı'nda okulumuzda birincilik kazandı." data-en="The smart glasses project I built with my teammates won 1st place at our school in the TÜBİTAK 4006 Science Fair.">Takım arkadaşlarımla geliştirdiğimiz akıllı gözlük projesi, TÜBİTAK 4006 Bilim Fuarı'nda okulumuzda birincilik kazandı.</p>
-								<div class="tags">
-									<span class="tag" data-tr="Akıllı Gözlük" data-en="Smart Glasses">Akıllı Gözlük</span>
-									<span class="tag">TÜBİTAK 4006</span>
+							<div class="j-card">
+								<div class="j-thumb"><img src="images/gallery/gozluk-1.jpg" alt="Akıllı Gözlük TÜBİTAK 4006" loading="lazy" /></div>
+								<div class="j-content">
+									<div class="j-meta mono">
+										<span class="j-city"><i class="fas fa-map-marker-alt"></i> Gebze, Kocaeli</span>
+										<span class="j-date" data-tr="Kasım 2022" data-en="Nov 2022">Kasım 2022</span>
+									</div>
+									<h3 data-tr="Akıllı Gözlük ile TÜBİTAK 4006 okul birinciliği" data-en="School 1st place in TÜBİTAK 4006 with Smart Glasses">Akıllı Gözlük ile TÜBİTAK 4006 okul birinciliği</h3>
+									<p data-tr="Arduino ve OLED ekran tabanlı giyilebilir akıllı gözlük projemiz okul birincisi seçildi." data-en="Our Arduino &amp; OLED wearable smart glasses prototype won 1st place at our school science fair.">Arduino ve OLED ekran tabanlı giyilebilir akıllı gözlük projemiz okul birincisi seçildi.</p>
 								</div>
 							</div>
 						</article>
 
-						<div class="j-year reveal">2023</div>
+						<div class="j-year mono reveal">2023</div>
 
 						<article class="j-item reveal" data-lat="37.1811" data-lng="33.2150">
-							<div class="card j-card">
-								<div class="j-meta">
-									<span class="j-city"><i class="fas fa-map-marker-alt"></i> Karaman</span>
-									<span class="j-date" data-tr="Ocak 2023 – Aralık 2024" data-en="Jan 2023 – Dec 2024">Ocak 2023 – Aralık 2024</span>
-								</div>
-								<h3 data-tr="Deneyap atölyelerinde eğitmenlik ve mentorluğa başlangıç" data-en="Starting as an instructor and mentor at the Deneyap workshops">Deneyap atölyelerinde eğitmenlik ve mentorluğa başlangıç</h3>
-								<p data-tr="Karaman Gençlik Merkezi Deneyap Teknoloji Atölyeleri'nde eğitmen ve mentör olarak lise öğrencilerine proje geliştirme, elektronik ve kodlama eğitimleri verdim." data-en="At the T3 Foundation Karaman Youth Center Deneyap Technology Workshops I taught high-school students project development, electronics and coding.">Karaman Gençlik Merkezi Deneyap Teknoloji Atölyeleri'nde eğitmen ve mentör olarak lise öğrencilerine proje geliştirme, elektronik ve kodlama eğitimleri verdim.</p>
-								<div class="tags">
-									<span class="tag">T3 Vakfı</span>
-									<span class="tag">Deneyap</span>
-									<span class="tag" data-tr="Eğitmenlik" data-en="Instructing">Eğitmenlik</span>
+							<div class="j-card">
+								<div class="j-content">
+									<div class="j-meta mono">
+										<span class="j-city"><i class="fas fa-map-marker-alt"></i> Karaman</span>
+										<span class="j-date" data-tr="Ocak 2023 – Aralık 2024" data-en="Jan 2023 – Dec 2024">Ocak 2023 – Aralık 2024</span>
+									</div>
+									<h3 data-tr="Deneyap atölyelerinde eğitmenlik &amp; Elektrik-Elektronik Müh." data-en="Deneyap instructing &amp; Electrical-Electronics Engineering">Deneyap atölyelerinde eğitmenlik &amp; Elektrik-Elektronik Müh.</h3>
+									<p data-tr="Karaman Gençlik Merkezi Deneyap Teknoloji Atölyeleri'nde eğitmen ve mentör olarak öğrencilere elektronik, kodlama ve proje geliştirme eğitimleri verdim." data-en="Started instructing and mentoring students in electronics, coding and project development at Karaman Deneyap Technology Workshops.">Karaman Gençlik Merkezi Deneyap Teknoloji Atölyeleri'nde eğitmen ve mentör olarak öğrencilere elektronik, kodlama ve proje geliştirme eğitimleri verdim.</p>
 								</div>
 							</div>
 						</article>
 
 						<article class="j-item reveal" data-lat="40.8028" data-lng="29.4306">
-							<div class="card j-card">
-								<div class="j-meta">
-									<span class="j-city"><i class="fas fa-map-marker-alt"></i> Gebze, Kocaeli</span>
-									<span class="j-date" data-tr="Temmuz – Ağustos 2023" data-en="July – August 2023">Temmuz – Ağustos 2023</span>
-								</div>
-								<h3>Ecole 42 — Piscine</h3>
-								<p data-tr="42 ekosisteminin yoğun 'piscine' programına katıldım; C dili, algoritma ve takım halinde problem çözme üzerine çalıştım." data-en="I joined the intensive 'piscine' of the 42 ecosystem, working on the C language, algorithms and team-based problem solving.">42 ekosisteminin yoğun 'piscine' programına katıldım; C dili, algoritma ve takım halinde problem çözme üzerine çalıştım.</p>
-								<div class="tags">
-									<span class="tag">Ecole 42</span>
-									<span class="tag">C</span>
+							<div class="j-card">
+								<div class="j-content">
+									<div class="j-meta mono">
+										<span class="j-city"><i class="fas fa-map-marker-alt"></i> Gebze, Kocaeli</span>
+										<span class="j-date" data-tr="Temmuz – Ağustos 2023" data-en="Jul – Aug 2023">Temmuz – Ağustos 2023</span>
+									</div>
+									<h3>Ecole 42 — Piscine</h3>
+									<p data-tr="42 ekosisteminin yoğun Piscine programında C dili, algoritmalar ve eşler arası (peer-to-peer) problem çözme üzerine çalıştım." data-en="Completed the intensive Ecole 42 Piscine focused on C programming, algorithms and peer-to-peer engineering.">42 ekosisteminin yoğun Piscine programında C dili, algoritmalar ve eşler arası (peer-to-peer) problem çözme üzerine çalıştım.</p>
 								</div>
 							</div>
 						</article>
 
 						<article class="j-item reveal" data-lat="37.8746" data-lng="32.4932">
-							<div class="card j-card">
-								<div class="j-meta">
-									<span class="j-city"><i class="fas fa-map-marker-alt"></i> Konya</span>
-									<span class="j-date" data-tr="Kasım 2023" data-en="November 2023">Kasım 2023</span>
-								</div>
-								<h3>Konya MÜSİAD — Young Business Academy</h3>
-								<p data-tr="İş fikrimi jüriye sunduğum girişimcilik programında ürün geliştirme ve sunum deneyimi kazandım." data-en="In this entrepreneurship program I pitched my business idea to a jury, gaining product development and pitching experience.">İş fikrimi jüriye sunduğum girişimcilik programında ürün geliştirme ve sunum deneyimi kazandım.</p>
-								<div class="tags">
-									<span class="tag">MÜSİAD</span>
-									<span class="tag" data-tr="Girişimcilik" data-en="Entrepreneurship">Girişimcilik</span>
+							<div class="j-card">
+								<div class="j-thumb"><img src="images/gallery/patily-2.jpg" alt="Konya MÜSİAD YBA" loading="lazy" /></div>
+								<div class="j-content">
+									<div class="j-meta mono">
+										<span class="j-city"><i class="fas fa-map-marker-alt"></i> Konya</span>
+										<span class="j-date" data-tr="Kasım 2023" data-en="Nov 2023">Kasım 2023</span>
+									</div>
+									<h3>Konya MÜSİAD — Young Business Academy</h3>
+									<p data-tr="Patily girişimini jüri ve yatırımcıların karşısında sahnede sundum, plaketle ödüllendirildik." data-en="Pitched Patily on stage in front of jury and investors at MÜSİAD Young Business Academy.">Patily girişimini jüri ve yatırımcıların karşısında sahnede sundum, plaketle ödüllendirildik.</p>
 								</div>
 							</div>
 						</article>
 
-						<div class="j-year reveal">2024</div>
+						<div class="j-year mono reveal">2024</div>
 
 						<article class="j-item reveal" data-lat="36.8969" data-lng="30.7133">
-							<div class="card j-card">
-								<div class="j-meta">
-									<span class="j-city"><i class="fas fa-map-marker-alt"></i> Antalya</span>
-									<span class="j-date" data-tr="Ağustos 2024" data-en="August 2024">Ağustos 2024</span>
-								</div>
-								<h3 data-tr="Antalya Akdeniz TEKNOFEST — Fikir Maratonu finali" data-en="Antalya Akdeniz TEKNOFEST — Idea Marathon final">Antalya Akdeniz TEKNOFEST — Fikir Maratonu finali</h3>
-								<p data-tr="Zerover projesiyle girişimcilik fikir maratonunda Türkiye finalistine kaldım; aynı dönemde Teknofest Kutup Projeleri'nde Türkiye 10.'su olduk." data-en="With the Zerover project I reached the Turkey finals of the entrepreneurship idea marathon; in the same period we placed 10th in Turkey at Teknofest Polar Projects.">Zerover projesiyle girişimcilik fikir maratonunda Türkiye finalistine kaldım; aynı dönemde Teknofest Kutup Projeleri'nde Türkiye 10.'su olduk.</p>
-								<div class="tags">
-									<span class="tag">Zerover</span>
-									<span class="tag">TEKNOFEST</span>
-									<span class="tag" data-tr="Fikir Maratonu" data-en="Idea Marathon">Fikir Maratonu</span>
+							<div class="j-card">
+								<div class="j-thumb"><img src="images/gallery/zerover-1.jpg" alt="Antalya TEKNOFEST Zerover" loading="lazy" /></div>
+								<div class="j-content">
+									<div class="j-meta mono">
+										<span class="j-city"><i class="fas fa-map-marker-alt"></i> Antalya</span>
+										<span class="j-date" data-tr="Ağustos 2024" data-en="Aug 2024">Ağustos 2024</span>
+									</div>
+									<h3 data-tr="Antalya Akdeniz TEKNOFEST — Fikir Maratonu Finali" data-en="Antalya Akdeniz TEKNOFEST — Idea Marathon Final">Antalya Akdeniz TEKNOFEST — Fikir Maratonu Finali</h3>
+									<p data-tr="Zerover ile Türkiye finalisti olduk; aynı dönemde TEKNOFEST Kutup Projeleri'nde Türkiye 10.'su derecesi elde ettik." data-en="Reached the Turkey finals with Zerover and placed 10th nationally in TEKNOFEST Polar Projects.">Zerover ile Türkiye finalisti olduk; aynı dönemde TEKNOFEST Kutup Projeleri'nde Türkiye 10.'su derecesi elde ettik.</p>
 								</div>
 							</div>
 						</article>
 
-						<article class="j-item reveal" data-lat="37.1811" data-lng="33.2150">
-							<div class="card j-card">
-								<div class="j-meta">
-									<span class="j-city"><i class="fas fa-map-marker-alt"></i> Karaman</span>
-									<span class="j-date" data-tr="Aralık 2024 – Haziran 2025" data-en="Dec 2024 – Jun 2025">Aralık 2024 – Haziran 2025</span>
-								</div>
-								<h3 data-tr="Deneyap'ta mentörlük" data-en="Mentoring at Deneyap">Deneyap'ta mentörlük</h3>
-								<p data-tr="Karaman Deneyap Teknoloji Atölyeleri'nde mentör olarak takımlara proje danışmanlığı yaptım." data-en="As a mentor at the Karaman Deneyap Technology Workshops I advised teams on their projects.">Karaman Deneyap Teknoloji Atölyeleri'nde mentör olarak takımlara proje danışmanlığı yaptım.</p>
-								<div class="tags">
-									<span class="tag">T3 Vakfı</span>
-									<span class="tag" data-tr="Mentorluk" data-en="Mentoring">Mentorluk</span>
-								</div>
-							</div>
-						</article>
-
-						<div class="j-year reveal">2025</div>
+						<div class="j-year mono reveal">2025</div>
 
 						<article class="j-item reveal" data-lat="40.8169" data-lng="29.3006">
-							<div class="card j-card">
-								<div class="j-meta">
-									<span class="j-city"><i class="fas fa-map-marker-alt"></i> <span data-tr="Tuzla, İstanbul" data-en="Tuzla, İstanbul">Tuzla, İstanbul</span></span>
-									<span class="j-date" data-tr="Ağustos 2025" data-en="August 2025">Ağustos 2025</span>
-								</div>
-								<h3 data-tr="TEKNOFEST 2025 Mavi Vatan — İnsansız Deniz Aracı" data-en="TEKNOFEST 2025 Blue Homeland — Unmanned Marine Vehicle">TEKNOFEST 2025 Mavi Vatan — İnsansız Deniz Aracı</h3>
-								<p data-tr="Bahtiyar ekibinde insansız deniz aracının kaptanlığını yaparak mekanik ve elektrik aksamın inşasında aktif rol aldım. Türkiye 14.'sü olduk." data-en="As captain of the Bahtiyar team I built the unmanned marine vehicle's mechanical and electrical components. We placed 14th in Turkey.">Bahtiyar ekibinde insansız deniz aracının kaptanlığını yaparak mekanik ve elektrik aksamın inşasında aktif rol aldım. Türkiye 14.'sü olduk.</p>
-								<div class="tags">
-									<span class="tag">Bahtiyar</span>
-									<span class="tag" data-tr="İnsansız Deniz Aracı" data-en="Unmanned Marine Vehicle">İnsansız Deniz Aracı</span>
-									<span class="tag">Mavi Vatan</span>
+							<div class="j-card">
+								<div class="j-thumb"><img src="images/gallery/bahtiyar-1.jpg" alt="TEKNOFEST Mavi Vatan Bahtiyar" loading="lazy" /></div>
+								<div class="j-content">
+									<div class="j-meta mono">
+										<span class="j-city"><i class="fas fa-map-marker-alt"></i> Tuzla, İstanbul</span>
+										<span class="j-date" data-tr="Ağustos 2025" data-en="Aug 2025">Ağustos 2025</span>
+									</div>
+									<h3 data-tr="TEKNOFEST 2025 Mavi Vatan — İnsansız Deniz Aracı" data-en="TEKNOFEST 2025 Blue Homeland — Unmanned Marine Vehicle">TEKNOFEST 2025 Mavi Vatan — İnsansız Deniz Aracı</h3>
+									<p data-tr="TCG Anadolu (L-400) gölgesinde Kapsül Bahtiyar ekibine kaptanlık yaparak Türkiye 14.'sü olduk." data-en="Captained the Kapsül Bahtiyar unmanned surface vehicle team in front of TCG Anadolu, finishing 14th in Turkey.">TCG Anadolu (L-400) gölgesinde Kapsül Bahtiyar ekibine kaptanlık yaparak Türkiye 14.'sü olduk.</p>
 								</div>
 							</div>
 						</article>
 
-						<div class="j-year reveal">2026</div>
-
-						<article class="j-item reveal" data-lat="37.1811" data-lng="33.2150">
-							<div class="card j-card">
-								<div class="j-meta">
-									<span class="j-city"><i class="fas fa-map-marker-alt"></i> Karaman</span>
-									<span class="j-date" data-tr="Ocak 2026 – Devam ediyor" data-en="Jan 2026 – Present">Ocak 2026 – Devam ediyor</span>
-								</div>
-								<h3 data-tr="Sen Geleceksin Programı ve proje danışmanlığı" data-en="Sen Geleceksin Program and project advising">Sen Geleceksin Programı ve proje danışmanlığı</h3>
-								<p data-tr="'Sen Geleceksin' programında görev aldım; Mayıs 2026'dan itibaren Deneyap Teknoloji Atölyeleri'nde proje danışmanı olarak devam ediyorum." data-en="I took part in the 'Sen Geleceksin' program, and since May 2026 I continue as a project advisor at the Deneyap Technology Workshops.">'Sen Geleceksin' programında görev aldım; Mayıs 2026'dan itibaren Deneyap Teknoloji Atölyeleri'nde proje danışmanı olarak devam ediyorum.</p>
-								<div class="tags">
-									<span class="tag">T3 Vakfı</span>
-									<span class="tag" data-tr="Proje Danışmanı" data-en="Project Advisor">Proje Danışmanı</span>
-									<span class="tag" data-tr="Gönüllülük" data-en="Volunteering">Gönüllülük</span>
-								</div>
-							</div>
-						</article>
+						<div class="j-year mono reveal">2026</div>
 
 						<article class="j-item reveal" data-lat="40.7908" data-lng="29.4480">
-							<div class="card j-card">
-								<div class="j-meta">
-									<span class="j-city"><i class="fas fa-map-marker-alt"></i> Gebze, Kocaeli</span>
-									<span class="j-date" data-tr="Ağustos – Eylül 2026" data-en="Aug – Sep 2026">Ağustos – Eylül 2026</span>
-								</div>
-								<h3 data-tr="Yarışma sahalarında gönüllü saha görevlisi" data-en="Volunteer field staff at competition sites">Yarışma sahalarında gönüllü saha görevlisi</h3>
-								<p data-tr="Bilişim Vadisi Binek Araç Otonom Yarışması ve TÜBİTAK Uluslararası Elektrikli Araç Yarışması'nda saha görevlisi olarak yer aldım." data-en="I served as field staff at the Bilişim Vadisi Passenger Car Autonomous Competition and the TÜBİTAK International Electric Vehicle Competition.">Bilişim Vadisi Binek Araç Otonom Yarışması ve TÜBİTAK Uluslararası Elektrikli Araç Yarışması'nda saha görevlisi olarak yer aldım.</p>
-								<div class="tags">
-									<span class="tag">T3 Vakfı</span>
-									<span class="tag">Bilişim Vadisi</span>
-									<span class="tag" data-tr="Gönüllülük" data-en="Volunteering">Gönüllülük</span>
+							<div class="j-card">
+								<div class="j-thumb"><img src="images/gallery/t3-1.jpg" alt="Bilişim Vadisi ve TÜBİTAK Gebze saha görevi" loading="lazy" /></div>
+								<div class="j-content">
+									<div class="j-meta mono">
+										<span class="j-city"><i class="fas fa-map-marker-alt"></i> Gebze, Kocaeli</span>
+										<span class="j-date" data-tr="Ağustos – Eylül 2026" data-en="Aug – Sep 2026">Ağustos – Eylül 2026</span>
+									</div>
+									<h3 data-tr="Bilişim Vadisi &amp; TÜBİTAK Pistlerinde Saha Görevlisi" data-en="Field Staff at Bilişim Vadisi &amp; TÜBİTAK Tracks">Bilişim Vadisi &amp; TÜBİTAK Pistlerinde Saha Görevlisi</h3>
+									<p data-tr="Robotaksi Binek Otonom Araç Yarışması ve TÜBİTAK Uluslararası Elektrikli Araç Yarışları'nda T3 Vakfı gönüllüsü saha görevlisi olarak yer aldım." data-en="Served as T3 Foundation volunteer field staff at the Robotaxi Autonomous Race and TÜBİTAK International Electric Vehicle Competitions.">Robotaksi Binek Otonom Araç Yarışması ve TÜBİTAK Uluslararası Elektrikli Araç Yarışları'nda T3 Vakfı gönüllüsü saha görevlisi olarak yer aldım.</p>
 								</div>
 							</div>
 						</article>
 
 						<article class="j-item reveal" data-lat="40.7667" data-lng="29.9167">
-							<div class="card j-card">
-								<div class="j-meta">
-									<span class="j-city"><i class="fas fa-map-marker-alt"></i> İzmit, Kocaeli</span>
-									<span class="j-date" data-tr="Eylül 2026 – Devam ediyor" data-en="Sep 2026 – Present">Eylül 2026 – Devam ediyor</span>
-								</div>
-								<h3 data-tr="Jüri üyeliği ve T3 Vakfı'nda eğitmenlik" data-en="Jury membership and instructing at the T3 Foundation">Jüri üyeliği ve T3 Vakfı'nda eğitmenlik</h3>
-								<p data-tr="Kocaeli Deneyap Teknoloji Atölyeleri uygulama seçme sınavında jüri üyesi olarak görev aldım; Ekim 2026'dan itibaren T3 Vakfı'nda eğitmen olarak devam ediyorum." data-en="I served as a jury member at the Kocaeli Deneyap Technology Workshops practical selection exam, and since October 2026 I continue as an instructor at the T3 Foundation.">Kocaeli Deneyap Teknoloji Atölyeleri uygulama seçme sınavında jüri üyesi olarak görev aldım; Ekim 2026'dan itibaren T3 Vakfı'nda eğitmen olarak devam ediyorum.</p>
-								<div class="tags">
-									<span class="tag" data-tr="Jüri Üyeliği" data-en="Jury Member">Jüri Üyeliği</span>
-									<span class="tag">T3 Vakfı</span>
-									<span class="tag" data-tr="Eğitmenlik" data-en="Instructing">Eğitmenlik</span>
+							<div class="j-card">
+								<div class="j-thumb"><img src="images/gallery/t3-2.jpg" alt="T3 Vakfı Eğitmenlik ve Jüri" loading="lazy" /></div>
+								<div class="j-content">
+									<div class="j-meta mono">
+										<span class="j-city"><i class="fas fa-map-marker-alt"></i> İzmit, Kocaeli</span>
+										<span class="j-date" data-tr="Eylül 2026 – Devam" data-en="Sep 2026 – Present">Eylül 2026 – Devam</span>
+									</div>
+									<h3 data-tr="Kocaeli Deneyap Jüri Üyeliği &amp; T3 Vakfı Eğitmenliği" data-en="Kocaeli Deneyap Jury &amp; T3 Foundation Instructing">Kocaeli Deneyap Jüri Üyeliği &amp; T3 Vakfı Eğitmenliği</h3>
+									<p data-tr="Uygulama seçme sınavı jüri üyeliğinin ardından Ekim 2026 itibarıyla T3 Vakfı eğitmeni olarak devam ediyorum." data-en="Following jury membership at the Deneyap practical exam, I continue as an instructor at the T3 Foundation since Oct 2026.">Uygulama seçme sınavı jüri üyeliğinin ardından Ekim 2026 itibarıyla T3 Vakfı eğitmeni olarak devam ediyorum.</p>
 								</div>
 							</div>
 						</article>
@@ -849,139 +841,99 @@
 			</div>
 		</section>
 
-		<!-- ===================== Education ===================== -->
-		<section id="education">
+		<!-- ===================== EDUCATION & SKILLS ===================== -->
+		<section id="education" class="sec-edu">
 			<div class="wrap">
-				<div class="section-head reveal">
-					<span class="eyebrow" data-tr="Eğitim" data-en="Education">Eğitim</span>
-					<h2 class="title" data-tr="Akademik geçmiş" data-en="Academic background">Akademik geçmiş</h2>
+				<div class="sec-head reveal">
+					<span class="sec-index mono">06 // <span data-tr="EĞİTİM &amp; YETKİNLİKLER" data-en="EDUCATION &amp; STACK">EĞİTİM &amp; YETKİNLİKLER</span></span>
+					<h2 class="display-md" data-tr="Akademik Altyapı &amp; Teknoloji Yığını" data-en="Academic Background &amp; Tech Stack">Akademik Altyapı &amp; Teknoloji Yığını</h2>
 				</div>
 
 				<div class="edu-grid reveal">
-					<div class="card edu">
-						<i class="fas fa-microchip"></i>
-						<div>
-							<h3 data-tr="Elektrik-Elektronik Mühendisliği" data-en="Electrical &amp; Electronics Engineering">Elektrik-Elektronik Mühendisliği</h3>
-							<div class="e-org" data-tr="Karamanoğlu Mehmetbey Üniversitesi · Karaman" data-en="Karamanoğlu Mehmetbey University · Karaman">Karamanoğlu Mehmetbey Üniversitesi · Karaman</div>
-							<span class="e-date" data-tr="Ekim 2023 – Devam ediyor" data-en="Oct 2023 – Present">Ekim 2023 – Devam ediyor</span>
-						</div>
+					<div class="edu-card">
+						<span class="mono edu-date" data-tr="EKİM 2023 – DEVAM" data-en="OCT 2023 – PRESENT">EKİM 2023 – DEVAM</span>
+						<h3 data-tr="Elektrik-Elektronik Mühendisliği" data-en="Electrical &amp; Electronics Engineering">Elektrik-Elektronik Mühendisliği</h3>
+						<p data-tr="Karamanoğlu Mehmetbey Üniversitesi · Karaman" data-en="Karamanoğlu Mehmetbey University · Karaman">Karamanoğlu Mehmetbey Üniversitesi · Karaman</p>
 					</div>
-
-					<div class="card edu">
-						<i class="fas fa-laptop-code"></i>
-						<div>
-							<h3 data-tr="Yönetim Bilişim Sistemleri" data-en="Management Information Systems">Yönetim Bilişim Sistemleri</h3>
-							<div class="e-org" data-tr="Anadolu Üniversitesi · Açıköğretim" data-en="Anadolu University · Open Education">Anadolu Üniversitesi · Açıköğretim</div>
-							<span class="e-date" data-tr="Ekim 2024 – Ağustos 2025" data-en="Oct 2024 – Aug 2025">Ekim 2024 – Ağustos 2025</span>
-						</div>
+					<div class="edu-card">
+						<span class="mono edu-date" data-tr="EKİM 2024 – AĞUSTOS 2025" data-en="OCT 2024 – AUG 2025">EKİM 2024 – AĞUSTOS 2025</span>
+						<h3 data-tr="Yönetim Bilişim Sistemleri" data-en="Management Information Systems">Yönetim Bilişim Sistemleri</h3>
+						<p data-tr="Anadolu Üniversitesi · Açıköğretim" data-en="Anadolu University · Open Education">Anadolu Üniversitesi · Açıköğretim</p>
 					</div>
-
-					<div class="card edu">
-						<i class="fas fa-code"></i>
-						<div>
-							<h3>Ecole 42 — Piscine</h3>
-							<div class="e-org" data-tr="Kocaeli / Gebze" data-en="Kocaeli / Gebze">Kocaeli / Gebze</div>
-							<span class="e-date" data-tr="Temmuz 2023 – Ağustos 2023" data-en="July 2023 – August 2023">Temmuz 2023 – Ağustos 2023</span>
-						</div>
+					<div class="edu-card">
+						<span class="mono edu-date" data-tr="TEMMUZ – AĞUSTOS 2023" data-en="JUL – AUG 2023">TEMMUZ – AĞUSTOS 2023</span>
+						<h3>Ecole 42 — Piscine</h3>
+						<p>Kocaeli / Gebze · C &amp; Algorithms</p>
 					</div>
-
-					<div class="card edu">
-						<i class="fas fa-school"></i>
-						<div>
-							<h3 data-tr="Gebze Anadolu Lisesi" data-en="Gebze Anatolian High School">Gebze Anadolu Lisesi</h3>
-							<div class="e-org" data-tr="Sayısal · Kocaeli" data-en="Science Track · Kocaeli">Sayısal · Kocaeli</div>
-							<span class="e-date" data-tr="Eylül 2018 – Haziran 2024" data-en="Sep 2018 – June 2024">Eylül 2018 – Haziran 2024</span>
-						</div>
+					<div class="edu-card">
+						<span class="mono edu-date" data-tr="EYLÜL 2018 – HAZİRAN 2024" data-en="SEP 2018 – JUN 2024">EYLÜL 2018 – HAZİRAN 2024</span>
+						<h3 data-tr="Gebze Anadolu Lisesi" data-en="Gebze Anatolian High School">Gebze Anadolu Lisesi</h3>
+						<p data-tr="Sayısal · Kocaeli" data-en="Science Track · Kocaeli">Sayısal · Kocaeli</p>
 					</div>
 				</div>
 
-				<div class="skill-wrap" style="margin-top:44px;">
-					<div class="section-head reveal" style="margin-bottom:22px;">
-						<span class="eyebrow" data-tr="Yetkinlikler" data-en="Skills">Yetkinlikler</span>
-						<h2 class="title" style="font-size:1.5rem;" data-tr="Kullandığım teknoloji ve alanlar" data-en="Technologies and areas I work with">Kullandığım teknoloji ve alanlar</h2>
-					</div>
-					<div class="chips reveal">
-						<span class="chip"><i class="fas fa-mobile-alt"></i> Flutter</span>
-						<span class="chip"><i class="fas fa-eye"></i> <span data-tr="Bilgisayarlı Görü (OpenCV)" data-en="Computer Vision (OpenCV)">Bilgisayarlı Görü (OpenCV)</span></span>
-						<span class="chip"><i class="fas fa-microchip"></i> <span data-tr="Gömülü Sistemler" data-en="Embedded Systems">Gömülü Sistemler</span></span>
-						<span class="chip"><i class="fas fa-bolt"></i> <span data-tr="Elektrik-Elektronik" data-en="Electrical &amp; Electronics">Elektrik-Elektronik</span></span>
-						<span class="chip"><i class="fas fa-code"></i> <span data-tr="Mobil Uygulama Geliştirme" data-en="Mobile App Development">Mobil Uygulama Geliştirme</span></span>
-						<span class="chip"><i class="fas fa-users"></i> <span data-tr="Eğitmenlik &amp; Mentorluk" data-en="Teaching &amp; Mentoring">Eğitmenlik &amp; Mentorluk</span></span>
-						<span class="chip"><i class="fas fa-handshake"></i> <span data-tr="Takım Çalışması" data-en="Teamwork">Takım Çalışması</span></span>
-					</div>
+				<div class="stack-strip reveal">
+					<span class="stack-pill"><i class="fas fa-mobile-alt"></i> Flutter &amp; Dart</span>
+					<span class="stack-pill"><i class="fas fa-eye"></i> OpenCV</span>
+					<span class="stack-pill"><i class="fas fa-microchip"></i> <span data-tr="Gömülü Sistemler" data-en="Embedded Systems">Gömülü Sistemler</span></span>
+					<span class="stack-pill"><i class="fas fa-bolt"></i> <span data-tr="Elektrik-Elektronik" data-en="Electrical &amp; Electronics">Elektrik-Elektronik</span></span>
+					<span class="stack-pill"><i class="fas fa-code"></i> C / Python</span>
+					<span class="stack-pill"><i class="fas fa-ship"></i> <span data-tr="Otonom Sistemler" data-en="Autonomous Systems">Otonom Sistemler</span></span>
+					<span class="stack-pill"><i class="fas fa-chalkboard-user"></i> <span data-tr="Eğitmenlik &amp; Mentorluk" data-en="Teaching &amp; Mentoring">Eğitmenlik &amp; Mentorluk</span></span>
 				</div>
 			</div>
 		</section>
 
-		<!-- ===================== Contact ===================== -->
-		<section id="contact">
+		<!-- ===================== CONTACT (Monumental Lusion Closing) ===================== -->
+		<section id="contact" class="sec-contact">
 			<div class="wrap">
-				<div class="section-head reveal">
-					<span class="eyebrow" data-tr="İletişim" data-en="Contact">İletişim</span>
-					<h2 class="title" data-tr="Birlikte bir şeyler üretelim" data-en="Let's build something together">Birlikte bir şeyler üretelim</h2>
-					<p data-tr="Proje, iş birliği veya eğitim talepleri için bana ulaşabilirsiniz." data-en="Feel free to reach out for projects, collaboration or training requests.">Proje, iş birliği veya eğitim talepleri için bana ulaşabilirsiniz.</p>
+				<div class="contact-top reveal">
+					<span class="sec-index mono">07 // <span data-tr="İLETİŞİM" data-en="CONTACT">İLETİŞİM</span></span>
+					<h2 class="display-xl">
+						<span data-tr="BİRLİKTE" data-en="LET'S BUILD">BİRLİKTE</span>
+						<span class="accent-word" data-tr="ÜRETELİM." data-en="TOGETHER.">ÜRETELİM.</span>
+					</h2>
 				</div>
 
 				<div class="contact-grid">
-					<div class="contact-cards reveal">
-						<a class="contact-card" href="mailto:ahmetrecaiellcan@gmail.com">
-							<i class="fas fa-envelope"></i>
-							<div>
-								<div class="k" data-tr="E-posta" data-en="Email">E-posta</div>
-								<div class="v">ahmetrecaiellcan@gmail.com</div>
-							</div>
+					<div class="contact-left reveal">
+						<p data-tr="Yeni bir proje, yarışma takımı, mobil uygulama veya eğitim iş birliği için doğrudan ulaşabilirsin." data-en="Reach out directly for a new project, competition team, mobile app or workshop collaboration.">
+							Yeni bir proje, yarışma takımı, mobil uygulama veya eğitim iş birliği için doğrudan ulaşabilirsin.
+						</p>
+
+						<a class="big-mail" href="mailto:ahmetrecaiellcan@gmail.com" data-cursor="MAİL">
+							<span>ahmetrecaiellcan@gmail.com</span>
+							<i class="fas fa-arrow-up-right-from-square"></i>
 						</a>
-						<a class="contact-card" href="https://www.linkedin.com/in/ahmet-recai-elcan-43276922b/" target="_blank" rel="noopener">
-							<i class="fab fa-linkedin-in"></i>
-							<div>
-								<div class="k">LinkedIn</div>
-								<div class="v">/in/ahmet-recai-elcan</div>
-							</div>
-						</a>
-						<a class="contact-card" href="https://github.com/AhmetRecaiElcan" target="_blank" rel="noopener">
-							<i class="fab fa-github"></i>
-							<div>
-								<div class="k">GitHub</div>
-								<div class="v">@AhmetRecaiElcan</div>
-							</div>
-						</a>
-						<a class="contact-card" href="https://www.youtube.com/channel/UCz0gkknTR03I14NyfGWC3zA" target="_blank" rel="noopener">
-							<i class="fab fa-youtube"></i>
-							<div>
-								<div class="k">YouTube</div>
-								<div class="v" data-tr="Kanalım" data-en="My channel">Kanalım</div>
-							</div>
-						</a>
-						<a class="contact-card" href="https://www.instagram.com/ahmetr_r/" target="_blank" rel="noopener">
-							<i class="fab fa-instagram"></i>
-							<div>
-								<div class="k">Instagram</div>
-								<div class="v">@ahmetr_r</div>
-							</div>
-						</a>
+
+						<div class="contact-links">
+							<a href="https://www.linkedin.com/in/ahmet-recai-elcan-43276922b/" target="_blank" rel="noopener">LinkedIn <i class="fas fa-arrow-right"></i></a>
+							<a href="https://github.com/AhmetRecaiElcan" target="_blank" rel="noopener">GitHub <i class="fas fa-arrow-right"></i></a>
+							<a href="https://www.youtube.com/channel/UCz0gkknTR03I14NyfGWC3zA" target="_blank" rel="noopener">YouTube <i class="fas fa-arrow-right"></i></a>
+							<a href="https://www.instagram.com/ahmetr_r/" target="_blank" rel="noopener">Instagram <i class="fas fa-arrow-right"></i></a>
+							<a href="https://play.google.com/store/apps/dev?id=5489862937280076982" target="_blank" rel="noopener">Google Play <i class="fas fa-arrow-right"></i></a>
+							<a href="https://apps.apple.com/us/developer/ahmet-recai-elcan/id6807365967" target="_blank" rel="noopener">App Store <i class="fas fa-arrow-right"></i></a>
+						</div>
 					</div>
 
-					<form class="card contact-form" data-mailto="ahmetrecaiellcan@gmail.com">
+					<form class="contact-form reveal" data-mailto="ahmetrecaiellcan@gmail.com">
 						<div class="field">
-							<label for="cf-name" data-tr="Ad Soyad" data-en="Full name">Ad Soyad</label>
-							<input id="cf-name" name="name" type="text" required
-								data-tr-ph="Adınız" data-en-ph="Your name" placeholder="Adınız" />
+							<label for="cf-name" class="mono" data-tr="AD SOYAD" data-en="FULL NAME">AD SOYAD</label>
+							<input id="cf-name" name="name" type="text" required data-tr-ph="Adınız Soyadınız" data-en-ph="Your name" placeholder="Adınız Soyadınız" />
 						</div>
 						<div class="field">
-							<label for="cf-email" data-tr="E-posta" data-en="Email">E-posta</label>
-							<input id="cf-email" name="email" type="email" required
-								data-tr-ph="ornek@mail.com" data-en-ph="you@example.com" placeholder="ornek@mail.com" />
+							<label for="cf-email" class="mono" data-tr="E-POSTA" data-en="EMAIL">E-POSTA</label>
+							<input id="cf-email" name="email" type="email" required data-tr-ph="ornek@mail.com" data-en-ph="you@example.com" placeholder="ornek@mail.com" />
 						</div>
 						<div class="field">
-							<label for="cf-message" data-tr="Mesaj" data-en="Message">Mesaj</label>
-							<textarea id="cf-message" name="message" required
-								data-tr-ph="Mesajınızı yazın…" data-en-ph="Write your message…" placeholder="Mesajınızı yazın…"></textarea>
+							<label for="cf-message" class="mono" data-tr="MESAJINIZ" data-en="MESSAGE">MESAJINIZ</label>
+							<textarea id="cf-message" name="message" required data-tr-ph="Projenizden veya fikrinizden bahsedin…" data-en-ph="Tell me about your project or idea…" placeholder="Projenizden veya fikrinizden bahsedin…"></textarea>
 						</div>
-						<button class="btn btn-primary" type="submit">
-							<i class="fas fa-paper-plane"></i>
+						<button class="btn btn-cobalt magnetic" type="submit" data-cursor="GÖNDER">
 							<span data-tr="Mesaj Gönder" data-en="Send Message">Mesaj Gönder</span>
+							<i class="fas fa-paper-plane"></i>
 						</button>
-						<p class="form-note" role="status"></p>
+						<p class="form-note mono" role="status"></p>
 					</form>
 				</div>
 			</div>
@@ -991,16 +943,64 @@
 
 	<!-- ===================== Footer ===================== -->
 	<footer class="site-footer">
-		<div class="wrap footer-inner">
-			<p>&copy; <span data-year>2026</span> Ahmet Recai Elcan — <span data-tr="Tüm hakları saklıdır." data-en="All rights reserved.">Tüm hakları saklıdır.</span></p>
+		<div class="wrap footer-inner mono">
+			<span>&copy; <span data-year>2026</span> AHMET RECAİ ELCAN</span>
 			<div class="footer-links">
-				<a href="https://github.com/AhmetRecaiElcan" target="_blank" rel="noopener">GitHub</a>
-				<a href="https://www.linkedin.com/in/ahmet-recai-elcan-43276922b/" target="_blank" rel="noopener">LinkedIn</a>
-				<a href="privacy.html" data-tr="Gizlilik Politikası" data-en="Privacy Policy">Gizlilik Politikası</a>
+				<a href="assets/Ahmet-Recai-Elcan-CV.pdf" download>CV PDF</a>
+				<a href="privacy.html" data-tr="Gizlilik" data-en="Privacy">Gizlilik</a>
+				<a href="#top" data-tr="YUKARI ↑" data-en="BACK TO TOP ↑">YUKARI ↑</a>
 			</div>
 		</div>
 	</footer>
 
+	<!-- ===================== Project Case-Study & Photo Gallery Modal ===================== -->
+	<div class="modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+		<div class="modal-backdrop" data-modal-close></div>
+		<div class="modal-panel" data-lenis-prevent>
+			<div class="modal-bar">
+				<div class="modal-bar-left">
+					<div class="modal-logo" data-modal-logo></div>
+					<div>
+						<span class="mono modal-meta" data-modal-meta>01 / 2025</span>
+						<h3 id="modalTitle" data-modal-title>Proje</h3>
+					</div>
+				</div>
+				<button class="modal-close" type="button" data-modal-close aria-label="Kapat">
+					<i class="fas fa-times"></i>
+				</button>
+			</div>
+
+			<div class="modal-stage">
+				<div class="modal-viewer">
+					<img data-modal-img src="" alt="" />
+					<button class="viewer-nav prev" type="button" data-modal-prev aria-label="Önceki fotoğraf"><i class="fas fa-chevron-left"></i></button>
+					<button class="viewer-nav next" type="button" data-modal-next aria-label="Sonraki fotoğraf"><i class="fas fa-chevron-right"></i></button>
+					<span class="viewer-counter mono" data-modal-counter>1 / 5</span>
+				</div>
+				<div class="modal-thumbs" data-modal-thumbs></div>
+			</div>
+
+			<div class="modal-details">
+				<div class="modal-award mono" data-modal-award></div>
+				<p class="modal-desc" data-modal-desc></p>
+				<div class="modal-tags" data-modal-tags></div>
+				<div class="modal-links" data-modal-links></div>
+			</div>
+		</div>
+	</div>
+
+	<!-- ===================== Simple Photo Lightbox (for T3 Field Filmstrip) ===================== -->
+	<div class="lightbox" id="photoLightbox" aria-hidden="true" role="dialog" aria-modal="true">
+		<div class="modal-backdrop" data-lightbox-close></div>
+		<div class="lightbox-inner">
+			<button class="modal-close lightbox-close" type="button" data-lightbox-close aria-label="Kapat"><i class="fas fa-times"></i></button>
+			<img data-lightbox-img src="" alt="" />
+			<p class="mono" data-lightbox-caption></p>
+		</div>
+	</div>
+
+	<!-- Scripts -->
+	<script src="https://unpkg.com/three@0.160.0/build/three.min.js" crossorigin=""></script>
 	<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 	<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" crossorigin=""></script>
 	<script src="assets/js/portfolio.js"></script>
