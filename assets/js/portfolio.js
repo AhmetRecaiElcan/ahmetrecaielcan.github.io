@@ -1,7 +1,7 @@
 /* ==========================================================================
-   AHMET RECAİ ELCAN — LUSION × LANDO NORRIS INTERACTIONS
-   Three.js WebGL · Kinetic Preloader · Magnetic Cursor · Project Gallery
-   Draggable Filmstrip · Award Float · Esri Leaflet Map · Phonk Synth
+   AHMET RECAİ ELCAN — 3D SINGLE-PAGE WORLD STAGE INTERACTIONS
+   Interactive Three.js 3D Earth Globe · Scroll-Driven 7-Beat Choreography
+   Project Photo Gallery Modal · T3 Lightbox · Finale 3D Scroll · Phonk Synth
    ========================================================================== */
 (function () {
 	'use strict';
@@ -9,7 +9,7 @@
 	var root = document.documentElement;
 	var currentLang = 'tr';
 	var langHooks = [];
-	var themeHooks = [];
+	var lenisInstance = null;
 
 	/* ---------------- Project Case-Study Data (21 real photos + logos + links) ---------------- */
 	var PROJECTS = {
@@ -21,7 +21,7 @@
 			logoClass: '',
 			desc: {
 				tr: 'Kapsül Bahtiyar takımının kaptanı olarak TEKNOFEST 2025 Mavi Vatan İnsansız Deniz Aracı yarışmasında gövde inşası, su geçirmez mekanik tasarım, elektrik-elektronik güç dağıtımı ve OpenCV tabanlı otonom görev yazılımlarında aktif görev aldım. TCG Anadolu (L-400) önünde düzenlenen finalde Türkiye 14.\'sü olduk.',
-				en: 'As captain of the Kapsül Bahtiyar team at TEKNOFEST 2025 Blue Homeland Unmanned Surface Vehicle Competition, I led hull assembly, waterproof mechanical build, electrical power distribution and OpenCV-based autonomous vision tasks — placing 14th in Turkey at the Tuzla Shipyard finals in front of TCG Anadolu (L-400).'
+				en: 'As captain of the Kapsül Bahtiyar team at TEKNOFEST 2025 Blue Homeland Unmanned Surface Vehicle Competition, I led hull assembly, waterproof mechanical build, electrical power distribution and OpenCV autonomous vision tasks — placing 14th in Turkey in front of TCG Anadolu (L-400).'
 			},
 			tags: {
 				tr: ['OpenCV', 'Gömülü Sistemler', 'İnsansız Deniz Aracı', 'Takım Kaptanı', 'TEKNOFEST 2025'],
@@ -46,7 +46,7 @@
 			logoClass: 'logo-wide',
 			desc: {
 				tr: 'Günlük alışverişlerde satın alınan ürünlerin karbon ayak izini hesaplayıp kullanıcıya sürdürülebilir alternatifler öneren Flutter tabanlı mobil uygulama. T3 Girişim Merkezi ve Antalya Akdeniz TEKNOFEST Fikir Maratonu\'nda Türkiye finaline kaldı.',
-				en: 'A Flutter mobile app that calculates the carbon footprint of everyday purchases and recommends sustainable alternatives. Reached the national finals at the Antalya Akdeniz TEKNOFEST Idea Marathon & T3 Entrepreneurship Center.'
+				en: 'A Flutter mobile app calculating the carbon footprint of everyday purchases and recommending sustainable alternatives. Reached the national finals at the Antalya Akdeniz TEKNOFEST Idea Marathon & T3 Entrepreneurship Center.'
 			},
 			tags: {
 				tr: ['Flutter', 'Sürdürülebilirlik', 'Girişimcilik', 'TEKNOFEST Fikir Maratonu'],
@@ -118,8 +118,8 @@
 			logo: 'images/projects/kitap-takasla.jpg',
 			logoClass: '',
 			desc: {
-				tr: 'Lise ve üniversite öğrencilerinin ellerindeki kitapları ücretsiz takas edebilmesini sağlayan sosyal fayda odaklı mobil uygulama. 53. TÜBİTAK Lise Öğrencileri Araştırma Projeleri İstanbul Asya / Marmara Bölge Yarışması\'nda Türk Dili ve Edebiyatı alanında Bölge İkinciliği ödülünü kazandı.',
-				en: 'A social-impact mobile app enabling students to swap books freely and sustainably. Awarded 2nd place in the Marmara / Istanbul Asia Region at the 53rd TÜBİTAK 2204-A High School Research Competition.'
+				tr: 'Lise ve üniversite öğrencilerinin ellerindeki kitapları ücretsiz takas edebilmesini sağlayan sosyal fayda odaklı mobil uygulama. 53. TÜBİTAK Lise Öğrencileri Araştırma Projeleri Marmara Bölge Yarışması\'nda Bölge İkinciliği ödülünü kazandı.',
+				en: 'A social-impact mobile app enabling students to swap books freely and sustainably. Awarded 2nd place in the Marmara Region at the 53rd TÜBİTAK 2204-A High School Research Competition.'
 			},
 			tags: {
 				tr: ['Mobil Uygulama', 'TÜBİTAK 2204-A', 'Marmara 2.\'lik'],
@@ -141,7 +141,7 @@
 			logo: null,
 			logoClass: '',
 			desc: {
-				tr: 'Arduino Uno ve mikro OLED ekran kullanarak geliştirdiğimiz, işitme engelliler ve günlük erişilebilirlik odaklı giyilebilir akıllı gözlük donanım prototipi. Gebze Anadolu Lisesi TÜBİTAK 4006 Bilim Fuarı\'nda okul birinciliği elde etti.',
+				tr: 'Arduino Uno ve mikro OLED ekran kullanarak geliştirdiğimiz, erişilebilirlik odaklı giyilebilir akıllı gözlük donanım prototipi. Gebze Anadolu Lisesi TÜBİTAK 4006 Bilim Fuarı\'nda okul birinciliği elde etti.',
 				en: 'Wearable smart glasses hardware prototype powered by Arduino Uno and a micro OLED display, focused on accessibility. Won 1st place at Gebze Anatolian High School\'s TÜBİTAK 4006 Science Fair.'
 			},
 			tags: {
@@ -157,59 +157,308 @@
 		}
 	};
 
-	/* ---------------- Kinetic Preloader ---------------- */
-	function initPreloader() {
-		var el = document.querySelector('[data-preloader]');
-		var countEl = document.querySelector('[data-preloader-count]');
-		var barEl = document.querySelector('[data-preloader-bar]');
-		var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	/* ---------------- Interactive Lusion 3D Engineering Sculpture + Scroll-Driven 7-Beat Stage ---------------- */
+	function initWorldStage() {
+		var stage = document.querySelector('[data-world-stage]');
+		var shell = document.querySelector('[data-globe-shell]');
+		var canvas = document.querySelector('[data-globe-canvas]');
+		var beats = Array.prototype.slice.call(document.querySelectorAll('.beat[data-beat]'));
+		var railBtns = Array.prototype.slice.call(document.querySelectorAll('.beat-rail button'));
+		if (!stage || !beats.length) return;
 
-		if (!el || reduce) {
-			if (el) el.classList.add('is-done');
-			document.body.classList.add('is-ready');
-			return;
-		}
+		// 7 scroll-driven 3D sculpture poses (position, scale, tilt & gyroscope spread)
+		var BEAT_CONFIG = [
+			{ gx: '0vw',   gy: '18vh', gs: 1.06, rotY: 0.35,  rotX: 0.25, spread: 1.00, hint: 1 }, // 0 Hero
+			{ gx: '-24vw', gy: '5vh',  gs: 0.90, rotY: 1.55,  rotX: 0.55, spread: 1.12, hint: 0 }, // 1 Bahtiyar
+			{ gx: '24vw',  gy: '5vh',  gs: 0.90, rotY: 2.85,  rotX: -0.35, spread: 1.05, hint: 0 }, // 2 Zerover
+			{ gx: '-24vw', gy: '4vh',  gs: 0.88, rotY: 4.10,  rotX: 0.42, spread: 1.15, hint: 0 }, // 3 Patily
+			{ gx: '25vw',  gy: '4vh',  gs: 0.88, rotY: 5.35,  rotX: -0.25, spread: 1.08, hint: 0 }, // 4 Boykot Et
+			{ gx: '0vw',   gy: '24vh', gs: 0.78, rotY: 6.40,  rotX: 0.65, spread: 0.95, hint: 0 }, // 5 Kitap & Gozluk
+			{ gx: '-33vw', gy: '14vh', gs: 0.82, rotY: 7.50,  rotX: 0.30, spread: 1.18, hint: 0 }  // 6 Passport & T3
+		];
 
-		var start = performance.now();
-		var dur = 620;
-		function tick(now) {
-			var p = Math.min(1, (now - start) / dur);
-			var eased = 1 - Math.pow(1 - p, 3);
-			var val = Math.round(eased * 100);
-			if (countEl) countEl.textContent = val < 10 ? '0' + val : String(val);
-			if (barEl) barEl.style.width = val + '%';
-			if (p < 1) {
-				requestAnimationFrame(tick);
-			} else {
-				setTimeout(function () {
-					el.classList.add('is-done');
-					document.body.classList.add('is-ready');
-				}, 110);
+		var targetRotY = BEAT_CONFIG[0].rotY;
+		var targetRotX = BEAT_CONFIG[0].rotX;
+		var targetSpread = BEAT_CONFIG[0].spread;
+		var userOffsetY = 0;
+		var userOffsetX = 0;
+		var activeBeat = 0;
+
+		// Build Three.js Lusion Sculptural 3D Engineering Model
+		if (canvas && typeof THREE !== 'undefined') {
+			var renderer;
+			try {
+				renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+			} catch (e) {
+				renderer = null;
+			}
+
+			if (renderer) {
+				renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+				var scene = new THREE.Scene();
+				var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+				camera.position.set(0, 0, 6.8);
+
+				var modelGroup = new THREE.Group();
+				scene.add(modelGroup);
+
+				// 1. Sculptural pearlescent metallic TorusKnot core
+				var knotGeo = new THREE.TorusKnotGeometry(1.32, 0.38, 180, 32);
+				var coreMat = new THREE.MeshStandardMaterial({
+					color: 0xDDE7FF,
+					emissive: 0x162BB8,
+					emissiveIntensity: 0.38,
+					metalness: 0.78,
+					roughness: 0.18
+				});
+				var knotCore = new THREE.Mesh(knotGeo, coreMat);
+				modelGroup.add(knotCore);
+
+				// 2. Crisp floating outer wireframe shell (Lusion signature)
+				var wireMat = new THREE.MeshBasicMaterial({
+					color: 0xFFFFFF,
+					wireframe: true,
+					transparent: true,
+					opacity: 0.24
+				});
+				var knotWire = new THREE.Mesh(knotGeo, wireMat);
+				knotWire.scale.setScalar(1.06);
+				modelGroup.add(knotWire);
+
+				// 3. Concentric engineering gyroscope rings + orbiting beacons
+				var ringGeo1 = new THREE.TorusGeometry(2.15, 0.018, 16, 120);
+				var ringMat1 = new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.55 });
+				var ring1 = new THREE.Mesh(ringGeo1, ringMat1);
+				ring1.rotation.x = Math.PI * 0.36;
+				modelGroup.add(ring1);
+
+				var ringGeo2 = new THREE.TorusGeometry(2.42, 0.015, 16, 120);
+				var ringMat2 = new THREE.MeshBasicMaterial({ color: 0xFFF2B2, transparent: true, opacity: 0.72 });
+				var ring2 = new THREE.Mesh(ringGeo2, ringMat2);
+				ring2.rotation.y = Math.PI * 0.42;
+				ring2.rotation.x = -Math.PI * 0.28;
+				modelGroup.add(ring2);
+
+				var ringGeo3 = new THREE.TorusGeometry(2.68, 0.012, 16, 120);
+				var ringMat3 = new THREE.MeshBasicMaterial({ color: 0x99C4FF, transparent: true, opacity: 0.42 });
+				var ring3 = new THREE.Mesh(ringGeo3, ringMat3);
+				ring3.rotation.y = -Math.PI * 0.34;
+				ring3.rotation.x = Math.PI * 0.52;
+				modelGroup.add(ring3);
+
+				// Orbiting energy nodes on rings
+				var nodeGeo = new THREE.SphereGeometry(0.068, 16, 16);
+				var node1 = new THREE.Mesh(nodeGeo, new THREE.MeshBasicMaterial({ color: 0xFFF2B2 }));
+				node1.position.set(2.15, 0, 0);
+				ring1.add(node1);
+
+				var node2 = new THREE.Mesh(nodeGeo, new THREE.MeshBasicMaterial({ color: 0xFFFFFF }));
+				node2.position.set(0, 2.42, 0);
+				ring2.add(node2);
+
+				var node3 = new THREE.Mesh(nodeGeo, new THREE.MeshBasicMaterial({ color: 0xFFF2B2 }));
+				node3.position.set(-2.68, 0, 0);
+				ring3.add(node3);
+
+				// 4. Floating 3D data particle halo (white + butter-yellow sparks)
+				var count = window.innerWidth < 768 ? 140 : 260;
+				var pos = new Float32Array(count * 3);
+				for (var i = 0; i < count; i++) {
+					var r = 2.0 + Math.random() * 1.5;
+					var th = Math.random() * Math.PI * 2;
+					var ph = Math.acos(2 * Math.random() - 1);
+					pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+					pos[i * 3 + 1] = r * Math.cos(ph);
+					pos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
+				}
+				var pGeo = new THREE.BufferGeometry();
+				pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+				var pMat = new THREE.PointsMaterial({ color: 0xFFF2B2, size: 0.042, transparent: true, opacity: 0.85 });
+				var particles = new THREE.Points(pGeo, pMat);
+				modelGroup.add(particles);
+
+				// Studio 3-point lighting for crisp specular highlights on cobalt canvas
+				scene.add(new THREE.AmbientLight(0xFFFFFF, 0.95));
+				var keyLight = new THREE.PointLight(0xFFFFFF, 10, 24);
+				keyLight.position.set(4.5, 4, 5.5);
+				scene.add(keyLight);
+				var warmLight = new THREE.PointLight(0xFFF2B2, 7, 22);
+				warmLight.position.set(-4.5, -3.5, 4);
+				scene.add(warmLight);
+				var rimLight = new THREE.PointLight(0x66A3FF, 8, 22);
+				rimLight.position.set(0, 5, -4);
+				scene.add(rimLight);
+
+				function resizeModel() {
+					var w = shell.clientWidth || 500;
+					var h = shell.clientHeight || 500;
+					camera.aspect = w / h;
+					camera.updateProjectionMatrix();
+					renderer.setSize(w, h, false);
+				}
+				resizeModel();
+				window.addEventListener('resize', resizeModel);
+
+				// Interactive drag-to-spin + gentle mouse parallax
+				var dragging = false, lx = 0, ly = 0;
+				var mx = 0, my = 0;
+				window.addEventListener('pointermove', function (e) {
+					mx = (e.clientX / window.innerWidth - 0.5) * 0.45;
+					my = (e.clientY / window.innerHeight - 0.5) * 0.35;
+					if (!dragging) return;
+					userOffsetY += (e.clientX - lx) * 0.01;
+					userOffsetX += (e.clientY - ly) * 0.008;
+					lx = e.clientX;
+					ly = e.clientY;
+				}, { passive: true });
+				shell.addEventListener('pointerdown', function (e) {
+					dragging = true;
+					lx = e.clientX;
+					ly = e.clientY;
+					shell.setPointerCapture && shell.setPointerCapture(e.pointerId);
+				});
+				window.addEventListener('pointerup', function () { dragging = false; });
+
+				var curY = targetRotY, curX = targetRotX, curSpread = targetSpread;
+				var clock = new THREE.Clock();
+				function renderLoop() {
+					requestAnimationFrame(renderLoop);
+					if (document.hidden) return;
+					var t = clock.getElapsedTime();
+
+					if (!dragging) {
+						userOffsetY *= 0.988;
+						userOffsetX *= 0.988;
+					}
+					curY += (targetRotY + userOffsetY + mx - curY) * 0.06;
+					curX += (targetRotX + userOffsetX + my - curX) * 0.06;
+					curSpread += (targetSpread - curSpread) * 0.06;
+
+					knotCore.rotation.y = curY + t * 0.24;
+					knotCore.rotation.x = curX + t * 0.16;
+					knotWire.rotation.copy(knotCore.rotation);
+
+					ring1.rotation.z = t * 0.45;
+					ring1.scale.setScalar(curSpread);
+					ring2.rotation.z = -t * 0.36;
+					ring2.scale.setScalar(curSpread);
+					ring3.rotation.z = t * 0.28;
+					ring3.scale.setScalar(curSpread);
+
+					particles.rotation.y = -t * 0.08 + curY * 0.3;
+					particles.rotation.x = curX * 0.25;
+
+					renderer.render(scene, camera);
+				}
+				renderLoop();
 			}
 		}
-		requestAnimationFrame(tick);
+
+		// Sync active beat with scroll position (desktop sticky stage)
+		function applyBeat(idx) {
+			if (idx === activeBeat && beats[idx].classList.contains('is-active')) return;
+			activeBeat = idx;
+			beats.forEach(function (b, i) {
+				b.classList.toggle('is-active', i === idx);
+				b.classList.toggle('is-past', i < idx);
+			});
+			railBtns.forEach(function (btn, i) {
+				btn.classList.toggle('is-active', i === idx);
+			});
+			var cfg = BEAT_CONFIG[idx] || BEAT_CONFIG[0];
+			if (shell) {
+				shell.style.setProperty('--gx', cfg.gx);
+				shell.style.setProperty('--gy', cfg.gy);
+				shell.style.setProperty('--gs', String(cfg.gs));
+				shell.style.setProperty('--hint-op', String(cfg.hint));
+			}
+			targetRotY = cfg.rotY;
+			targetRotX = cfg.rotX;
+			targetSpread = cfg.spread;
+		}
+
+		function onScroll() {
+			if (window.innerWidth <= 940) return;
+			var rect = stage.getBoundingClientRect();
+			var scrollable = stage.offsetHeight - window.innerHeight;
+			var p = scrollable > 0 ? Math.max(0, Math.min(0.9999, -rect.top / scrollable)) : 0;
+			var idx = Math.floor(p * beats.length);
+			applyBeat(idx);
+		}
+
+		applyBeat(0);
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll);
+
+		// Jump to beat on click (nav links, side rail, hero buttons)
+		document.querySelectorAll('[data-jump]').forEach(function (el) {
+			el.addEventListener('click', function (e) {
+				var idx = parseInt(el.getAttribute('data-jump'), 10);
+				if (isNaN(idx)) return;
+				e.preventDefault();
+				if (window.innerWidth <= 940) {
+					var targetBeat = beats[idx];
+					if (targetBeat) targetBeat.scrollIntoView({ behavior: 'smooth' });
+					return;
+				}
+				var stageTop = stage.offsetTop;
+				var scrollable = stage.offsetHeight - window.innerHeight;
+				var y = stageTop + (idx + 0.15) / beats.length * scrollable;
+				if (idx === 0) y = 0;
+				if (lenisInstance) lenisInstance.scrollTo(y);
+				else window.scrollTo({ top: y, behavior: 'smooth' });
+			});
+		});
 	}
 
-	/* ---------------- Theme ---------------- */
-	function applyTheme(theme) {
-		root.setAttribute('data-theme', theme);
-		var btn = document.querySelector('[data-theme-toggle]');
-		if (btn) {
-			var icon = btn.querySelector('i');
-			if (icon) icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+	/* ---------------- Finale Dual-Row 3D Scroll Choreography ---------------- */
+	function initFinaleRows() {
+		var finale = document.querySelector('[data-finale]');
+		var rowA = document.querySelector('[data-row="a"]');
+		var rowB = document.querySelector('[data-row="b"]');
+		if (!finale || !rowA || !rowB) return;
+
+		function update() {
+			var r = finale.getBoundingClientRect();
+			var vh = window.innerHeight;
+			var p = (vh - r.top) / (vh + r.height);
+			p = Math.max(-0.2, Math.min(1.2, p));
+			var shiftA = -80 - p * 260;
+			var shiftB = -320 + p * 240;
+			rowA.style.transform = 'translate3d(' + shiftA.toFixed(1) + 'px, 0, 0)';
+			rowB.style.transform = 'translate3d(' + shiftB.toFixed(1) + 'px, 0, 0)';
 		}
-		themeHooks.forEach(function (fn) { fn(theme); });
+		update();
+		window.addEventListener('scroll', update, { passive: true });
 	}
-	function initTheme() {
-		var saved = null;
-		try { saved = localStorage.getItem('theme'); } catch (e) {}
-		applyTheme(saved === 'light' ? 'light' : 'dark');
-		var btn = document.querySelector('[data-theme-toggle]');
-		if (btn) {
-			btn.addEventListener('click', function () {
-				var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-				applyTheme(next);
-				try { localStorage.setItem('theme', next); } catch (e) {}
+
+	/* ---------------- Scroll Progress & Header ---------------- */
+	function initChrome() {
+		var bar = document.querySelector('[data-scroll-progress]');
+		var header = document.querySelector('.site-header');
+		var toggle = document.querySelector('[data-nav-toggle]');
+		var links = document.querySelector('.nav-links');
+
+		function update() {
+			var max = document.documentElement.scrollHeight - window.innerHeight;
+			var p = max > 0 ? window.scrollY / max : 0;
+			if (bar) bar.style.width = (Math.max(0, Math.min(1, p)) * 100) + '%';
+			if (header) header.classList.toggle('scrolled', window.scrollY > 18);
+		}
+		update();
+		window.addEventListener('scroll', update, { passive: true });
+		window.addEventListener('resize', update);
+
+		if (toggle && links) {
+			toggle.addEventListener('click', function () {
+				var open = links.classList.toggle('open');
+				toggle.setAttribute('aria-expanded', String(open));
+			});
+			links.querySelectorAll('a').forEach(function (a) {
+				a.addEventListener('click', function () {
+					links.classList.remove('open');
+					toggle.setAttribute('aria-expanded', 'false');
+				});
 			});
 		}
 	}
@@ -226,8 +475,8 @@
 			var val = el.getAttribute('data-' + lang + '-ph');
 			if (val !== null) el.setAttribute('placeholder', val);
 		});
-		var toggle = document.querySelector('[data-lang-toggle]');
-		if (toggle) toggle.textContent = lang === 'tr' ? 'EN' : 'TR';
+		var btn = document.querySelector('[data-lang-toggle]');
+		if (btn) btn.textContent = lang === 'tr' ? 'EN' : 'TR';
 		langHooks.forEach(function (fn) { fn(lang); });
 		try { localStorage.setItem('lang', lang); } catch (e) {}
 	}
@@ -235,331 +484,15 @@
 		var saved = null;
 		try { saved = localStorage.getItem('lang'); } catch (e) {}
 		applyLang(saved === 'en' ? 'en' : 'tr');
-		var toggle = document.querySelector('[data-lang-toggle]');
-		if (toggle) {
-			toggle.addEventListener('click', function () {
+		var btn = document.querySelector('[data-lang-toggle]');
+		if (btn) {
+			btn.addEventListener('click', function () {
 				applyLang(currentLang === 'tr' ? 'en' : 'tr');
 			});
 		}
 	}
 
-	/* ---------------- Live Kocaeli Clock ---------------- */
-	function initClock() {
-		var el = document.querySelector('[data-live-clock]');
-		if (!el) return;
-		function update() {
-			try {
-				var now = new Date();
-				var fmt = new Intl.DateTimeFormat('tr-TR', {
-					timeZone: 'Europe/Istanbul',
-					hour: '2-digit',
-					minute: '2-digit',
-					second: '2-digit',
-					hour12: false
-				}).format(now);
-				el.textContent = fmt + ' TRT';
-			} catch (e) {
-				el.textContent = 'KOCAELİ · TR';
-			}
-		}
-		update();
-		setInterval(update, 1000);
-	}
-
-	/* ---------------- Navigation & Scroll Spy ---------------- */
-	function initNav() {
-		var toggle = document.querySelector('[data-nav-toggle]');
-		var links = document.querySelector('.nav-links');
-		var header = document.querySelector('.site-header');
-		if (toggle && links) {
-			toggle.addEventListener('click', function () {
-				var open = links.classList.toggle('open');
-				toggle.setAttribute('aria-expanded', String(open));
-			});
-			links.querySelectorAll('a').forEach(function (a) {
-				a.addEventListener('click', function () {
-					links.classList.remove('open');
-					toggle.setAttribute('aria-expanded', 'false');
-				});
-			});
-		}
-		if (header) {
-			var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 18); };
-			onScroll();
-			window.addEventListener('scroll', onScroll, { passive: true });
-		}
-
-		// Scroll spy
-		var navAs = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
-		var secs = navAs.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
-		if (secs.length && 'IntersectionObserver' in window) {
-			var spy = new IntersectionObserver(function (entries) {
-				entries.forEach(function (entry) {
-					if (!entry.isIntersecting) return;
-					navAs.forEach(function (a) {
-						a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
-					});
-				});
-			}, { rootMargin: '-40% 0px -52% 0px' });
-			secs.forEach(function (s) { spy.observe(s); });
-		}
-	}
-
-	/* ---------------- Real-Time Three.js WebGL Hero Sculpture (Lusion Vibe) ---------------- */
-	function initHeroWebGL() {
-		var canvas = document.querySelector('[data-hero-webgl]');
-		if (!canvas || typeof THREE === 'undefined') return;
-		var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-		var renderer;
-		try {
-			renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-		} catch (e) {
-			return;
-		}
-
-		renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-		var scene = new THREE.Scene();
-		var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-		camera.position.set(0, 0, 7.2);
-
-		var group = new THREE.Group();
-		scene.add(group);
-
-		// Sculptural wireframe TorusKnot + inner glowing core
-		var knotGeo = new THREE.TorusKnotGeometry(1.55, 0.44, 150, 26);
-		var wireMat = new THREE.MeshBasicMaterial({
-			color: 0x2546FF,
-			wireframe: true,
-			transparent: true,
-			opacity: 0.28
-		});
-		var knotWire = new THREE.Mesh(knotGeo, wireMat);
-		group.add(knotWire);
-
-		// Sculptural solid sheen core with lights
-		var solidMat = new THREE.MeshStandardMaterial({
-			color: 0x162458,
-			metalness: 0.85,
-			roughness: 0.22,
-			transparent: true,
-			opacity: 0.62
-		});
-		var knotSolid = new THREE.Mesh(knotGeo, solidMat);
-		knotSolid.scale.setScalar(0.96);
-		group.add(knotSolid);
-
-		// Orbital engineering rings
-		var ringGeo = new THREE.RingGeometry(2.65, 2.675, 96);
-		var ringMat = new THREE.MeshBasicMaterial({ color: 0x4D6BFF, side: THREE.DoubleSide, transparent: true, opacity: 0.28 });
-		var ring1 = new THREE.Mesh(ringGeo, ringMat);
-		ring1.rotation.x = Math.PI * 0.38;
-		group.add(ring1);
-
-		var ring2 = new THREE.Mesh(ringGeo, ringMat);
-		ring2.scale.setScalar(1.22);
-		ring2.rotation.y = Math.PI * 0.42;
-		ring2.rotation.x = -Math.PI * 0.24;
-		group.add(ring2);
-
-		// Data particle halo
-		var count = window.innerWidth < 768 ? 160 : 320;
-		var pos = new Float32Array(count * 3);
-		for (var i = 0; i < count; i++) {
-			var r = 2.4 + Math.random() * 2.8;
-			var th = Math.random() * Math.PI * 2;
-			var ph = Math.acos(2 * Math.random() - 1);
-			pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
-			pos[i * 3 + 1] = r * Math.cos(ph);
-			pos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
-		}
-		var pGeo = new THREE.BufferGeometry();
-		pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-		var pMat = new THREE.PointsMaterial({ color: 0x4D6BFF, size: 0.032, transparent: true, opacity: 0.72 });
-		var points = new THREE.Points(pGeo, pMat);
-		group.add(points);
-
-		// Lighting
-		var ambient = new THREE.AmbientLight(0xffffff, 0.7);
-		scene.add(ambient);
-		var keyLight = new THREE.PointLight(0x2546FF, 8, 22);
-		keyLight.position.set(4, 3, 5);
-		scene.add(keyLight);
-		var rimLight = new THREE.PointLight(0x88AAFF, 5, 22);
-		rimLight.position.set(-5, -3, 3);
-		scene.add(rimLight);
-
-		// Offset sculptural mesh toward center-right on wide screens
-		function resize() {
-			var w = canvas.clientWidth || window.innerWidth;
-			var h = canvas.clientHeight || window.innerHeight;
-			camera.aspect = w / h;
-			camera.updateProjectionMatrix();
-			renderer.setSize(w, h, false);
-			group.position.x = w > 1040 ? 0.55 : 0;
-			group.scale.setScalar(w < 640 ? 0.76 : 1);
-		}
-		resize();
-		window.addEventListener('resize', resize);
-
-		// Adapt opacity subtly for light vs dark theme
-		function syncTheme(theme) {
-			var light = theme === 'light';
-			wireMat.opacity = light ? 0.22 : 0.30;
-			solidMat.opacity = light ? 0.22 : 0.62;
-			ringMat.opacity = light ? 0.22 : 0.30;
-			pMat.opacity = light ? 0.50 : 0.75;
-		}
-		syncTheme(root.getAttribute('data-theme'));
-		themeHooks.push(syncTheme);
-
-		var mx = 0, my = 0, tx = 0, ty = 0;
-		window.addEventListener('pointermove', function (e) {
-			mx = (e.clientX / window.innerWidth - 0.5) * 2;
-			my = (e.clientY / window.innerHeight - 0.5) * 2;
-		}, { passive: true });
-
-		var visible = true;
-		var heroEl = document.querySelector('.hero');
-		if (heroEl && 'IntersectionObserver' in window) {
-			new IntersectionObserver(function (entries) {
-				visible = entries[0].isIntersecting;
-			}, { threshold: 0.01 }).observe(heroEl);
-		}
-
-		var clock = new THREE.Clock();
-		function animate() {
-			requestAnimationFrame(animate);
-			if (!visible || document.hidden) return;
-			var t = clock.getElapsedTime();
-			tx += (mx - tx) * 0.05;
-			ty += (my - ty) * 0.05;
-
-			knotWire.rotation.x = t * 0.14 + ty * 0.45;
-			knotWire.rotation.y = t * 0.20 + tx * 0.55;
-			knotSolid.rotation.copy(knotWire.rotation);
-			ring1.rotation.z = t * 0.12;
-			ring2.rotation.z = -t * 0.09;
-			points.rotation.y = t * 0.05 + tx * 0.2;
-			points.rotation.x = ty * 0.15;
-
-			renderer.render(scene, camera);
-		}
-
-		if (reduce) {
-			renderer.render(scene, camera);
-		} else {
-			animate();
-		}
-	}
-
-	/* ---------------- Custom Magnetic Cursor ---------------- */
-	function initCursor() {
-		if (!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
-		var dot = document.querySelector('[data-cursor-dot]');
-		var ring = document.querySelector('[data-cursor-ring]');
-		var label = document.querySelector('[data-cursor-label]');
-		if (!dot || !ring) return;
-
-		var x = -100, y = -100, rx = -100, ry = -100;
-		window.addEventListener('pointermove', function (e) {
-			x = e.clientX;
-			y = e.clientY;
-			document.body.classList.add('cursor-on');
-			dot.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
-		}, { passive: true });
-
-		function loop() {
-			rx += (x - rx) * 0.16;
-			ry += (y - ry) * 0.16;
-			ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
-			requestAnimationFrame(loop);
-		}
-		requestAnimationFrame(loop);
-
-		document.addEventListener('pointerover', function (e) {
-			var target = e.target.closest && e.target.closest('[data-cursor]');
-			if (target) {
-				var txt = target.getAttribute('data-cursor');
-				if (label) label.textContent = txt;
-				ring.classList.add('has-label');
-			}
-		});
-		document.addEventListener('pointerout', function (e) {
-			var target = e.target.closest && e.target.closest('[data-cursor]');
-			if (target) {
-				ring.classList.remove('has-label');
-			}
-		});
-
-		// Subtle magnetic pull on .magnetic buttons
-		document.querySelectorAll('.magnetic').forEach(function (btn) {
-			btn.addEventListener('pointermove', function (e) {
-				var r = btn.getBoundingClientRect();
-				var dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
-				var dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
-				btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
-			});
-			btn.addEventListener('pointerleave', function () {
-				btn.style.transform = '';
-			});
-		});
-	}
-
-	/* ---------------- Scroll Progress & Reveals & Metric Counters ---------------- */
-	function initScrollFX() {
-		var bar = document.querySelector('[data-scroll-progress]');
-		function updateBar() {
-			if (!bar) return;
-			var max = document.documentElement.scrollHeight - window.innerHeight;
-			var p = max > 0 ? window.scrollY / max : 0;
-			bar.style.width = (Math.max(0, Math.min(1, p)) * 100) + '%';
-		}
-		updateBar();
-		window.addEventListener('scroll', updateBar, { passive: true });
-		window.addEventListener('resize', updateBar);
-
-		var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-		if (!('IntersectionObserver' in window)) {
-			items.forEach(function (i) { i.classList.add('visible'); });
-		} else {
-			var io = new IntersectionObserver(function (entries) {
-				entries.forEach(function (entry) {
-					if (entry.isIntersecting) {
-						entry.target.classList.add('visible');
-						io.unobserve(entry.target);
-					}
-				});
-			}, { threshold: 0.10, rootMargin: '0px 0px -6% 0px' });
-			items.forEach(function (i) { io.observe(i); });
-		}
-
-		// Animated metric counters
-		var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
-		if (counters.length && 'IntersectionObserver' in window) {
-			var cio = new IntersectionObserver(function (entries) {
-				entries.forEach(function (entry) {
-					if (!entry.isIntersecting) return;
-					var el = entry.target;
-					var target = parseInt(el.getAttribute('data-count'), 10) || 0;
-					var suffix = el.getAttribute('data-suffix') || '';
-					var t0 = performance.now();
-					var dur = 750;
-					function step(now) {
-						var p = Math.min(1, (now - t0) / dur);
-						var val = Math.round((1 - Math.pow(1 - p, 3)) * target);
-						el.textContent = val + suffix;
-						if (p < 1) requestAnimationFrame(step);
-					}
-					requestAnimationFrame(step);
-					cio.unobserve(el);
-				});
-			}, { threshold: 0.5 });
-			counters.forEach(function (c) { cio.observe(c); });
-		}
-	}
-
-	/* ---------------- Project Case-Study Modal & Photo Gallery ---------------- */
+	/* ---------------- Project Photo Gallery Modal ---------------- */
 	function initProjectModal() {
 		var modal = document.getElementById('projectModal');
 		if (!modal) return;
@@ -576,8 +509,7 @@
 		var prevBtn = modal.querySelector('[data-modal-prev]');
 		var nextBtn = modal.querySelector('[data-modal-next]');
 
-		var activeKey = null;
-		var photoIdx = 0;
+		var activeKey = null, photoIdx = 0;
 
 		function renderPhoto() {
 			if (!activeKey) return;
@@ -599,15 +531,11 @@
 			awardEl.textContent = p.award[currentLang];
 			descEl.textContent = p.desc[currentLang];
 
-			// Logo
 			logoEl.className = 'modal-logo' + (p.logoClass ? ' ' + p.logoClass : '');
-			if (p.logo) {
-				logoEl.innerHTML = '<img src="' + p.logo + '" alt="' + p.title[currentLang] + '" />';
-			} else {
-				logoEl.innerHTML = '<i class="fas fa-glasses"></i>';
-			}
+			logoEl.innerHTML = p.logo
+				? '<img src="' + p.logo + '" alt="' + p.title[currentLang] + '" />'
+				: '<i class="fas fa-glasses"></i>';
 
-			// Tags
 			tagsEl.innerHTML = '';
 			p.tags[currentLang].forEach(function (tag) {
 				var s = document.createElement('span');
@@ -615,7 +543,6 @@
 				tagsEl.appendChild(s);
 			});
 
-			// Links
 			linksEl.innerHTML = '';
 			p.links.forEach(function (ln) {
 				var a = document.createElement('a');
@@ -626,20 +553,15 @@
 				linksEl.appendChild(a);
 			});
 
-			// Thumbs
 			thumbsEl.innerHTML = '';
 			p.images.forEach(function (src, i) {
 				var b = document.createElement('button');
 				b.type = 'button';
 				b.className = 'modal-thumb' + (i === photoIdx ? ' is-active' : '');
 				b.innerHTML = '<img src="' + src + '" alt="" />';
-				b.addEventListener('click', function () {
-					photoIdx = i;
-					renderPhoto();
-				});
+				b.addEventListener('click', function () { photoIdx = i; renderPhoto(); });
 				thumbsEl.appendChild(b);
 			});
-
 			renderPhoto();
 		}
 
@@ -650,7 +572,6 @@
 			modal.setAttribute('aria-hidden', 'false');
 			document.body.style.overflow = 'hidden';
 		}
-
 		function closeModal() {
 			modal.classList.remove('is-open');
 			modal.setAttribute('aria-hidden', 'true');
@@ -658,74 +579,35 @@
 			activeKey = null;
 		}
 
-		document.querySelectorAll('[data-project]').forEach(function (card) {
-			var key = card.getAttribute('data-project');
-			card.addEventListener('click', function () { openModal(key); });
-			card.addEventListener('keydown', function (e) {
-				if (e.key === 'Enter' || e.key === ' ') {
-					e.preventDefault();
-					openModal(key);
-				}
-			});
+		document.querySelectorAll('[data-project]').forEach(function (el) {
+			el.addEventListener('click', function () { openModal(el.getAttribute('data-project')); });
 		});
-
 		modal.querySelectorAll('[data-modal-close]').forEach(function (el) {
 			el.addEventListener('click', closeModal);
 		});
-		if (prevBtn) {
-			prevBtn.addEventListener('click', function () {
-				if (!activeKey) return;
-				var len = PROJECTS[activeKey].images.length;
-				photoIdx = (photoIdx - 1 + len) % len;
-				renderPhoto();
-			});
-		}
-		if (nextBtn) {
-			nextBtn.addEventListener('click', function () {
-				if (!activeKey) return;
-				var len = PROJECTS[activeKey].images.length;
-				photoIdx = (photoIdx + 1) % len;
-				renderPhoto();
-			});
-		}
-
+		if (prevBtn) prevBtn.addEventListener('click', function () {
+			if (!activeKey) return;
+			var len = PROJECTS[activeKey].images.length;
+			photoIdx = (photoIdx - 1 + len) % len;
+			renderPhoto();
+		});
+		if (nextBtn) nextBtn.addEventListener('click', function () {
+			if (!activeKey) return;
+			var len = PROJECTS[activeKey].images.length;
+			photoIdx = (photoIdx + 1) % len;
+			renderPhoto();
+		});
 		document.addEventListener('keydown', function (e) {
 			if (!activeKey) return;
 			if (e.key === 'Escape') closeModal();
 			if (e.key === 'ArrowLeft' && prevBtn) prevBtn.click();
 			if (e.key === 'ArrowRight' && nextBtn) nextBtn.click();
 		});
-
-		langHooks.push(function () {
-			if (activeKey) renderProject(activeKey);
-		});
+		langHooks.push(function () { if (activeKey) renderProject(activeKey); });
 	}
 
-	/* ---------------- Draggable T3 Field Filmstrip + Lightbox ---------------- */
-	function initFilmstripAndLightbox() {
-		var wrap = document.querySelector('[data-filmstrip]');
-		var dragged = false;
-		if (wrap) {
-			var down = false, startX = 0, startLeft = 0;
-			wrap.addEventListener('pointerdown', function (e) {
-				down = true;
-				dragged = false;
-				startX = e.clientX;
-				startLeft = wrap.scrollLeft;
-				wrap.classList.add('is-dragging');
-			});
-			window.addEventListener('pointermove', function (e) {
-				if (!down) return;
-				var dx = e.clientX - startX;
-				if (Math.abs(dx) > 6) dragged = true;
-				wrap.scrollLeft = startLeft - dx;
-			}, { passive: true });
-			window.addEventListener('pointerup', function () {
-				down = false;
-				wrap.classList.remove('is-dragging');
-			});
-		}
-
+	/* ---------------- Photo Lightbox (T3 Field Shots) ---------------- */
+	function initLightbox() {
 		var lb = document.getElementById('photoLightbox');
 		if (!lb) return;
 		var lbImg = lb.querySelector('[data-lightbox-img]');
@@ -736,143 +618,21 @@
 			lb.setAttribute('aria-hidden', 'true');
 			document.body.style.overflow = '';
 		}
-
-		document.querySelectorAll('[data-lightbox-src]').forEach(function (fig) {
-			fig.addEventListener('click', function () {
-				if (dragged) return;
-				lbImg.src = fig.getAttribute('data-lightbox-src');
-				lbCap.textContent = fig.getAttribute('data-lightbox-' + currentLang) || '';
+		document.querySelectorAll('[data-lightbox-src]').forEach(function (el) {
+			el.addEventListener('click', function () {
+				lbImg.src = el.getAttribute('data-lightbox-src');
+				lbCap.textContent = el.getAttribute('data-lightbox-' + currentLang) || '';
 				lb.classList.add('is-open');
 				lb.setAttribute('aria-hidden', 'false');
 				document.body.style.overflow = 'hidden';
 			});
 		});
-
 		lb.querySelectorAll('[data-lightbox-close]').forEach(function (el) {
 			el.addEventListener('click', closeLb);
 		});
 		document.addEventListener('keydown', function (e) {
 			if (e.key === 'Escape' && lb.classList.contains('is-open')) closeLb();
 		});
-	}
-
-	/* ---------------- Awards Timing Board Floating Preview ---------------- */
-	function initAwardFloat() {
-		if (!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
-		var board = document.querySelector('[data-award-board]');
-		var floatEl = document.querySelector('[data-award-float]');
-		if (!board || !floatEl) return;
-		var floatImg = floatEl.querySelector('img');
-
-		board.querySelectorAll('.timing-row[data-preview]').forEach(function (row) {
-			row.addEventListener('pointerenter', function () {
-				floatImg.src = row.getAttribute('data-preview');
-				floatEl.classList.add('is-show');
-			});
-			row.addEventListener('pointermove', function (e) {
-				var px = Math.min(window.innerWidth - 260, e.clientX + 26);
-				var py = Math.max(24, Math.min(window.innerHeight - 190, e.clientY - 82));
-				floatEl.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)';
-			});
-			row.addEventListener('pointerleave', function () {
-				floatEl.classList.remove('is-show');
-			});
-		});
-	}
-
-	/* ---------------- Journey Map (Esri Dark/Light Gray — No API Key) ---------------- */
-	function initJourney() {
-		var el = document.getElementById('journeyMap');
-		var items = Array.prototype.slice.call(document.querySelectorAll('.j-item[data-lat]'));
-		if (!el || !items.length || typeof L === 'undefined') {
-			if (el) el.style.display = 'none';
-			return;
-		}
-
-		var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		var touch = window.matchMedia && window.matchMedia('(max-width: 1040px)').matches;
-		var coords = items.map(function (it) {
-			return [parseFloat(it.getAttribute('data-lat')), parseFloat(it.getAttribute('data-lng'))];
-		});
-
-		var map = L.map(el, {
-			scrollWheelZoom: false,
-			dragging: !touch,
-			touchZoom: !touch,
-			keyboard: false
-		});
-
-		function tileUrls() {
-			var style = root.getAttribute('data-theme') === 'light' ? 'World_Light_Gray' : 'World_Dark_Gray';
-			return {
-				base: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/' + style + '_Base/MapServer/tile/{z}/{y}/{x}',
-				labels: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/' + style + '_Reference/MapServer/tile/{z}/{y}/{x}'
-			};
-		}
-		var urls = tileUrls();
-		var baseTiles = L.tileLayer(urls.base, { attribution: 'Tiles &copy; Esri', maxZoom: 16 }).addTo(map);
-		var labelTiles = L.tileLayer(urls.labels, { maxZoom: 16 }).addTo(map);
-
-		themeHooks.push(function () {
-			var next = tileUrls();
-			baseTiles.setUrl(next.base);
-			labelTiles.setUrl(next.labels);
-		});
-
-		L.polyline(coords, {
-			className: 'j-route',
-			color: '#2546FF',
-			weight: 2.5,
-			opacity: 0.85,
-			dashArray: '7 9',
-			lineJoin: 'round'
-		}).addTo(map);
-
-		var markers = items.map(function (item, idx) {
-			var marker = L.marker(coords[idx], {
-				icon: L.divIcon({ className: 'j-marker', html: '<span class="j-pin"></span>', iconSize: [13, 13], iconAnchor: [6.5, 6.5] })
-			}).addTo(map);
-			var city = item.querySelector('.j-city');
-			if (city) marker.bindTooltip(city.textContent.trim(), { className: 'j-tip', direction: 'top', offset: [0, -8] });
-			marker.on('click', function () { goTo(idx, true); });
-			return marker;
-		});
-
-		function mark(idx) {
-			markers.forEach(function (marker, i) {
-				var on = i === idx;
-				var node = marker.getElement();
-				var pin = node && node.querySelector('.j-pin');
-				if (pin) pin.classList.toggle('active', on);
-				marker.setZIndexOffset(on ? 500 : 0);
-			});
-			items.forEach(function (item, i) { item.classList.toggle('active', i === idx); });
-		}
-
-		function goTo(idx, userClick) {
-			var target = Math.max(map.getZoom(), 8);
-			if (reduce) map.setView(coords[idx], target);
-			else map.flyTo(coords[idx], target, { duration: userClick ? 0.6 : 0.9 });
-			mark(idx);
-		}
-
-		map.fitBounds(coords, { padding: [46, 46] });
-
-		if ('IntersectionObserver' in window) {
-			var io = new IntersectionObserver(function (entries) {
-				entries.forEach(function (entry) {
-					if (!entry.isIntersecting) return;
-					var idx = items.indexOf(entry.target);
-					if (idx > -1) goTo(idx);
-				});
-			}, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-			items.forEach(function (item) { io.observe(item); });
-		} else {
-			mark(0);
-		}
-
-		window.addEventListener('resize', function () { map.invalidateSize(); });
-		setTimeout(function () { map.invalidateSize(); }, 450);
 	}
 
 	/* ---------------- Studio Phonk Loop (Web Audio Synth) ---------------- */
@@ -889,11 +649,9 @@
 
 		function updateLabel() {
 			if (!txt) return;
-			if (playing) {
-				txt.textContent = currentLang === 'tr' ? 'SES AÇIK' : 'SOUND ON';
-			} else {
-				txt.textContent = currentLang === 'tr' ? 'SES KAPALI' : 'SOUND OFF';
-			}
+			txt.textContent = playing
+				? (currentLang === 'tr' ? 'SES AÇIK' : 'SOUND ON')
+				: (currentLang === 'tr' ? 'SES KAPALI' : 'SOUND OFF');
 		}
 		langHooks.push(updateLabel);
 
@@ -990,30 +748,16 @@
 	function initLenis() {
 		if (typeof Lenis === 'undefined') return;
 		if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-		var lenis = new Lenis({
+		lenisInstance = new Lenis({
 			duration: 1.15,
 			easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
 			smoothWheel: true
 		});
-		function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+		function raf(time) { lenisInstance.raf(time); requestAnimationFrame(raf); }
 		requestAnimationFrame(raf);
-
-		// Smooth anchor jumps via Lenis
-		document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-			a.addEventListener('click', function (e) {
-				var href = a.getAttribute('href');
-				if (href && href.length > 1) {
-					var target = document.querySelector(href);
-					if (target) {
-						e.preventDefault();
-						lenis.scrollTo(target, { offset: -64 });
-					}
-				}
-			});
-		});
 	}
 
-	/* ---------------- Contact Form (mailto) ---------------- */
+	/* ---------------- Contact Form & Footer Year ---------------- */
 	function initForm() {
 		var form = document.querySelector('.contact-form');
 		if (!form) return;
@@ -1030,8 +774,6 @@
 			if (note) note.textContent = currentLang === 'tr' ? 'E-posta uygulamanız açılıyor…' : 'Opening your email app…';
 		});
 	}
-
-	/* ---------------- Footer Year ---------------- */
 	function initYear() {
 		var y = document.querySelector('[data-year]');
 		if (y) y.textContent = new Date().getFullYear();
@@ -1039,19 +781,13 @@
 
 	/* ---------------- Boot ---------------- */
 	function boot() {
-		initPreloader();
-		initTheme();
 		initLang();
-		initClock();
-		initNav();
+		initChrome();
 		initLenis();
-		initHeroWebGL();
-		initCursor();
-		initScrollFX();
+		initWorldStage();
+		initFinaleRows();
 		initProjectModal();
-		initFilmstripAndLightbox();
-		initAwardFloat();
-		initJourney();
+		initLightbox();
 		initPhonk();
 		initForm();
 		initYear();
